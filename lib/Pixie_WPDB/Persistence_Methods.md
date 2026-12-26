@@ -185,3 +185,52 @@ QB::table('foo')->limit(5)->delete();
 // DELETE FROM foo LIMIT 5
 ```
 > Please use version 0.2.1 or later, earlier versions ignore the limit and delete every matching row.
+
+---
+
+# increment()
+> _Since v1.0.0_
+
+Adds to a column in every matching row. `decrement()` takes away. Other columns can be updated at the same time.
+
+```php
+public function increment(string $column, int|float $amount = 1, array $extra = []): ?int
+public function decrement(string $column, int|float $amount = 1, array $extra = []): ?int
+```
+**Usage**
+```php
+QB::table('posts')->where('id', 1)->increment('views');
+// UPDATE posts SET views=views + 1 WHERE id = 1
+
+QB::table('stock')->where('id', 1)->decrement('quantity', 5, ['status' => 'sold']);
+// UPDATE stock SET quantity=quantity - 5,status='sold' WHERE id = 1
+```
+
+# insertUsing()
+> _Since v1.0.0_
+
+Inserts the results of another query, and returns the number of rows added.
+
+```php
+public function insertUsing(array $columns, Closure|QueryBuilderHandler|Raw|string $query): mixed
+```
+**Usage**
+```php
+QB::table('archive')->insertUsing(['id', 'title'], QB::table('posts')->select(['id', 'title'])->where('year', 2020));
+// INSERT INTO archive (id, title) SELECT id, title FROM posts WHERE year = 2020
+```
+
+# truncate()
+> _Since v1.0.0_
+
+Removes every row from the table and resets its auto increment.
+
+```php
+public function truncate(): bool
+```
+**Usage**
+```php
+QB::table('logs')->truncate();
+// TRUNCATE TABLE logs
+```
+> This can not be rolled back, and does not fire any [events](/lib/Pixie_WPDB/Query_Events).
