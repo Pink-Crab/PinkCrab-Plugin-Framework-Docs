@@ -1,0 +1,18 @@
+.site-title.lh-light {
+    color: $link-color !important;
+}
+
+.site-title {
+    white-space: nowrap;
+    font-size: 1.25rem !important;
+}
+
+.site-title-logo {
+    margin-right: 0.5rem;
+}
+
+.pinkcrab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
