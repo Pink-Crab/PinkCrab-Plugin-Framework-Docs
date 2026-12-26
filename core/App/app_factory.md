@@ -55,12 +55,15 @@ By calling the `default_setup()` method on the factory, you will get the followi
 
 > If no view path is set, View will make use of `{base_path}/views` as the template route.
 
+> `default_setup()` must be called before `di_rules()` and `registration_classes()`, as it creates the container and module manager they use.
+
 ## DI Rules
 
-All of you custom DI rules will need defining, this allows you to use Interfaces and Abstract Classes as dependencies. 
+All of your custom DI rules will need defining, this allows you to use Interfaces and Abstract Classes as dependencies. 
 
 ```php
 (new App_Factory(__DIR__))
+    ->default_setup()
     ->di_rules( require __DIR__ . '/config/dependencies.php' )
     ->boot();
 ```
@@ -68,14 +71,15 @@ All of you custom DI rules will need defining, this allows you to use Interfaces
 
 ## App Config
 
-All of the custom App_Config can be added to the App using the `app_config` method. This will be passed to the App_Config class, and can be accessed using the `config` method on the App.
+All of the custom App_Config can be added to the App using the `app_config` method. This will be passed to the App_Config class, and can be accessed using `App::config()` once the App has booted.
 
 ```php
 (new App_Factory(__DIR__))
+    ->default_setup()
     ->app_config( require __DIR__ . '/config/settings.php' )
     ->boot();
 ```
-> This can be called inline as an array, but we suggest using a separate file to define your app config. [See the example](setup#app-config)
+> This can be called inline as an array, but we suggest using a separate file to define your app config. [See the example](setup#config)
 
 ## Modules
 
@@ -85,7 +89,7 @@ Modules are used to fire additional processes throughout the boot process, but c
 
 ```php
 (new App_Factory(__DIR__))
-    ->module('Some/Project/Module')
+    ->module('Some\Project\Module')
     ->module(OtherModule::class, function(OtherModule $module) {
         $module->some_setting(42);
         return $module;
@@ -94,14 +98,15 @@ Modules are used to fire additional processes throughout the boot process, but c
     ->boot();
 ```
 
-> If the module doesnt have middleware, the second argument can be omitted. [Read more about modules](../Registration/Modules)
+> If the module doesn't need any configuration, the second argument can be omitted. [Read more about modules](../Registration/Modules)
 
 ## Registration Classes
 
-All of the custom Registration classes can be added to the App using the `registration_classes` method. This will be passed to the Registration class, and can be accessed using the `registration` method on the App.
+All of the custom Registration classes can be added to the App using the `registration_classes` method. Each class is created by the DI Container and passed through the Registration Middleware.
 
 ```php
 (new App_Factory(__DIR__))
+    ->default_setup()
     ->registration_classes( require __DIR__ . '/config/registration.php' )
     ->boot();
 ```
@@ -110,10 +115,11 @@ All of the custom Registration classes can be added to the App using the `regist
 
 ## Boot
 
-The `boot` method will create a new instance of the App, and register all the services. It will then call the `boot` method on the App, which will run the registration process.
+The `boot` method adds the default config if none has been set, then boots the App. The modules are created straight away and the registration process is run on the `init` hook (priority 1).
 
 ```php
 (new App_Factory(__DIR__))
+    ->default_setup()
     ->boot();
 ```
 
@@ -126,7 +132,7 @@ The `boot` method will create a new instance of the App, and register all the se
 ### `public function get_base_path(): string`
 > @return string Returns the defined base path.
 
-### `public function set_view base_path( string $base_view_path ): App_Factory`
+### `public function set_base_view_path( string $base_view_path ): App_Factory`
 > @param string $base_view_path The base path for the views.  
 > @return App_Factory Returns the App_Factory instance.
 
@@ -148,7 +154,7 @@ The `boot` method will create a new instance of the App, and register all the se
 ### `public function registration_classes( array $registration_classes ): App_Factory`
 > @param array $registration_classes The registration classes to be used.  
 > @return App_Factory Returns the App_Factory instance.  
-> *@throws App_Initialization_Exception Code 3 If the registration class does not exist*.
+> *@throws App_Initialization_Exception Code 3 If the module manager has not been set (call `default_setup()` first)*.
 
 ### `public function module(string $module, ?callable $config): App_Factory`  
 > @param class-string\<Module\> $module The modules class named.  
@@ -156,8 +162,8 @@ The `boot` method will create a new instance of the App, and register all the se
 > @return App_Factory Returns the App_Factory instance.   
 >   
 > *@throws App_Initialization_Exception Code 1 If DI container not registered*   
-> *@throws App_Initialization_Exception Code 3 If the registration class does not exist.*   
-> *@throws App_Initialization_Exception Code 9 If class doesn't create as middleware.*
+> *@throws App_Initialization_Exception Code 3 If the module manager has not been set.*   
+> *@throws Module_Manager_Exception Code 20, 21 or 22 on boot, if the module or its middleware is not valid.*
 
 ### `public function boot(): App`
 > @return App Returns the App instance.  
@@ -166,8 +172,8 @@ The `boot` method will create a new instance of the App, and register all the se
 > @return App Returns the App instance (can be called before or after boot.)
 
 
-### `public function with_wp_dice(bool $include_default_rules): App_Config`
+### `public function with_wp_dice( bool $include_default_rules = false ): App_Factory`
 > @param bool $include_default_rules Whether to include the default DI rules. (default FALSE)  
-> @return App_Config Returns the App_Config instance.
+> @return App_Factory Returns the App_Factory instance.
 >
 > **Please note this method is being deprecated in favour of the `default_setup` method. Left in place for legacy projects**

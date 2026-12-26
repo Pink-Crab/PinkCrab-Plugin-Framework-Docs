@@ -8,10 +8,10 @@ A collection of View Components for rendering form fields in the Perique Framewo
 [![Latest Stable Version](https://poser.pugx.org/pinkcrab/form-components/v)](https://packagist.org/packages/pinkcrab/form-components) [![Total Downloads](https://poser.pugx.org/pinkcrab/form-components/downloads)](https://packagist.org/packages/pinkcrab/form-components) [![Latest Unstable Version](https://poser.pugx.org/pinkcrab/form-components/v/unstable)](https://packagist.org/packages/pinkcrab/form-components) [![License](https://poser.pugx.org/pinkcrab/form-components/license)](https://packagist.org/packages/pinkcrab/form-components) [![PHP Version Require](https://poser.pugx.org/pinkcrab/form-components/require/php)](https://packagist.org/packages/pinkcrab/form-components)
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Perique-Form-Components?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Perique-Form-Components)
-[![WordPress 6.6 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_6.yaml)
-[![WordPress 6.7 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_7.yaml)
-[![WordPress 6.8 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_8.yaml)
-[![WordPress 6.9 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_9.yaml)
+[![WordPress 6.9 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_6_9.yaml)
+[![WordPress 7.0 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_7_0.yaml)
+[![WordPress 7.1 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_7_1.yaml)
+[![WordPress 7.2 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/WP_7_2.yaml)
 [![E2E Tests (Playwright)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/E2E.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Form-Components/actions/workflows/E2E.yaml)
 [![codecov](https://codecov.io/gh/Pink-Crab/Perique-Form-Components/graph/badge.svg?token=hdrrvng8pv)](https://codecov.io/gh/Pink-Crab/Perique-Form-Components)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Form-Components/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Form-Components/?branch=master)
@@ -195,62 +195,63 @@ $this->component( Make::form( 'enquiry', fn( $f ) => $f
 
 | Field | Class | Make Helper | Docs |
 |-------|-------|-------------|------|
-| Text | `Input\Text` | `Make::text()` | [View](docs/fields/text) |
-| Email | `Input\Email` | `Make::email()` | [View](docs/fields/email) |
-| Password | `Input\Password` | `Make::password()` | [View](docs/fields/password) |
-| Search | `Input\Search` | `Make::search()` | [View](docs/fields/search) |
-| Tel | `Input\Tel` | `Make::tel()` | [View](docs/fields/tel) |
-| URL | `Input\Url` | `Make::url()` | [View](docs/fields/url) |
+| Text | `Input\Text` | `Make::text()` | [View](/module/Form_Components/docs/fields/text) |
+| Email | `Input\Email` | `Make::email()` | [View](/module/Form_Components/docs/fields/email) |
+| Password | `Input\Password` | `Make::password()` | [View](/module/Form_Components/docs/fields/password) |
+| Search | `Input\Search` | `Make::search()` | [View](/module/Form_Components/docs/fields/search) |
+| Tel | `Input\Tel` | `Make::tel()` | [View](/module/Form_Components/docs/fields/tel) |
+| URL | `Input\Url` | `Make::url()` | [View](/module/Form_Components/docs/fields/url) |
 
 ### Numeric Inputs
 
 | Field | Class | Make Helper | Docs |
 |-------|-------|-------------|------|
-| Number | `Input\Number` | `Make::number()` | [View](docs/fields/number) |
-| Range | `Input\Range` | `Make::range()` | [View](docs/fields/range) |
+| Number | `Input\Number` | `Make::number()` | [View](/module/Form_Components/docs/fields/number) |
+| Range | `Input\Range` | `Make::range()` | [View](/module/Form_Components/docs/fields/range) |
 
 ### Date & Time Inputs
 
 | Field | Class | Make Helper | Docs |
 |-------|-------|-------------|------|
-| Date | `Input\Date` | `Make::date()` | [View](docs/fields/date) |
-| Time | `Input\Time` | `Make::time()` | [View](docs/fields/time) |
-| Datetime | `Input\Datetime` | `Make::datetime()` | [View](docs/fields/datetime) |
-| Month | `Input\Month` | `Make::month()` | [View](docs/fields/month) |
-| Week | `Input\Week` | `Make::week()` | [View](docs/fields/week) |
+| Date | `Input\Date` | `Make::date()` | [View](/module/Form_Components/docs/fields/date) |
+| Time | `Input\Time` | `Make::time()` | [View](/module/Form_Components/docs/fields/time) |
+| Datetime | `Input\Datetime` | `Make::datetime()` | [View](/module/Form_Components/docs/fields/datetime) |
+| Month | `Input\Month` | `Make::month()` | [View](/module/Form_Components/docs/fields/month) |
+| Week | `Input\Week` | `Make::week()` | [View](/module/Form_Components/docs/fields/week) |
 
 ### Special Inputs
 
 | Field | Class | Make Helper | Docs |
 |-------|-------|-------------|------|
-| Color | `Input\Color` | `Make::color()` | [View](docs/fields/color) |
-| File | `Input\File` | `Make::file()` | [View](docs/fields/file) |
-| Hidden | `Input\Hidden` | `Make::hidden()` | [View](docs/fields/hidden) |
-| Checkbox | `Input\Checkbox` | `Make::checkbox()` | [View](docs/fields/checkbox) |
-| Radio | `Input\Radio` | `Make::radio()` | [View](docs/fields/radio) |
+| Color | `Input\Color` | `Make::color()` | [View](/module/Form_Components/docs/fields/color) |
+| File | `Input\File` | `Make::file()` | [View](/module/Form_Components/docs/fields/file) |
+| Hidden | `Input\Hidden` | `Make::hidden()` | [View](/module/Form_Components/docs/fields/hidden) |
+| Checkbox | `Input\Checkbox` | `Make::checkbox()` | [View](/module/Form_Components/docs/fields/checkbox) |
+| Radio | `Input\Radio` | `Make::radio()` | [View](/module/Form_Components/docs/fields/radio) |
 
 ### Selection Groups
 
 | Field | Class | Make Helper | Docs |
 |-------|-------|-------------|------|
-| Select | `Field\Select` | `Make::select()` | [View](docs/fields/select) |
-| Checkbox Group | `Group\Checkbox_Group` | `Make::checkbox_group()` | [View](docs/fields/checkbox-group) |
-| Radio Group | `Group\Radio_Group` | `Make::radio_group()` | [View](docs/fields/radio-group) |
+| Select | `Field\Select` | `Make::select()` | [View](/module/Form_Components/docs/fields/select) |
+| Checkbox Group | `Group\Checkbox_Group` | `Make::checkbox_group()` | [View](/module/Form_Components/docs/fields/checkbox-group) |
+| Radio Group | `Group\Radio_Group` | `Make::radio_group()` | [View](/module/Form_Components/docs/fields/radio-group) |
 
 ### Other Elements
 
 | Element | Class | Make Helper | Docs |
 |---------|-------|-------------|------|
-| Textarea | `Field\Textarea` | `Make::textarea()` | [View](docs/fields/textarea) |
-| Button | `Element\Button` | `Make::button()` | [View](docs/fields/button) |
-| Form | `Element\Form` | `Make::form()` | [View](docs/fields/form) |
-| Fieldset | `Element\Fieldset` | `Make::fieldset()` | [View](docs/fields/fieldset) |
-| Custom Field | `Element\Custom_Field` | `Make::custom()` | [View](docs/fields/custom-field) |
+| Textarea | `Field\Textarea` | `Make::textarea()` | [View](/module/Form_Components/docs/fields/textarea) |
+| Button | `Element\Button` | `Make::button()` | [View](/module/Form_Components/docs/fields/button) |
+| Form | `Element\Form` | `Make::form()` | [View](/module/Form_Components/docs/fields/form) |
+| Fieldset | `Element\Fieldset` | `Make::fieldset()` | [View](/module/Form_Components/docs/fields/fieldset) |
+| Custom Field | `Element\Custom_Field` | `Make::custom()` | [View](/module/Form_Components/docs/fields/custom-field) |
 
 ****
 
 ## Change Log
 
+* 2.1.6 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
 * 2.1.5 - Field templates no longer pass a `null` `before_field` / `after_field` to `wp_kses_post()` when `before()` / `after()` weren't called — the strict empty-string check introduced in 2.1.4 didn't account for the unset (null) case, which triggered a `preg_replace(): Passing null` deprecation on PHP 8.1+. Fixed by checking for both null and empty string. (Issue #25)
 * 2.1.4 - Field names containing PHP-style brackets (e.g. `wm_loc_coordinates[0][latlong]`) and case-sensitive characters are now preserved verbatim rather than being mangled by `sanitize_title()`. `before()` / `after()` adornments now render whether `show_wrapper(false)` or `show_wrapper(true)` is set — they were previously dropped when the wrapper was off. (Issue #23)
 *2.1.3 - Adds description pre and post fields within the field wrapper.

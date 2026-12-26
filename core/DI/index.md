@@ -20,7 +20,7 @@ class Do_Something_Using_DI implements Hookable {
         $this->some_service = $some_service;
     }
 
-    public function register(Hook_Hook_Loader $loader): void{
+    public function register(Hook_Loader $loader): void{
         $loader->action('some_action', [$this, 'my_callback']);
     }
 
@@ -64,7 +64,7 @@ class Another_Service {
         $this->config = $config;
     }
 
-    public function do_something_else(): void {
+    public function do_something_else(): array {
         return $this->wpdb->get_results($this->config->additional('some_query'));
     }
 }
@@ -96,7 +96,7 @@ class Foo_Implementation_2 implements Foo_Interface {
 
 ```
 
-It is now possible to explicitly define which implementation of the interface should be used. This can be done in the `config/registration.php` file, or in a custom rule.
+It is now possible to explicitly define which implementation of the interface should be used. This is done with a custom rule in the `config/dependencies.php` file.
 
 ```php
 // Rules.
@@ -124,7 +124,7 @@ class Hookable_Foo_1 implements Hookable {
         $this->foo = $foo;
     }
 
-    public function register(Hook_Hook_Loader $loader): void{
+    public function register(Hook_Loader $loader): void{
         $loader->action('some_action', [$this, 'my_callback']);
     }
 
@@ -151,7 +151,7 @@ This can even be used as part of the registration process, to create objects usi
 ```php
 class Do_Something_Without_DI implements Hookable {
 
-    public function register(Hook_Hook_Loader $loader): void{
+    public function register(Hook_Loader $loader): void{
         $loader->action('some_action', [$this, 'my_callback']);
     }
 

@@ -8,14 +8,13 @@ Library for registering WP Rest Routes in a more simple way.
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Perique-Route?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Perique-Route)
 
-[![WordPress 5.9 Test Suite [PHP7.4-8.1]](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_5_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_5_9.yaml)
-[![WordPress 6.0 Test Suite [PHP7.4-8.1]](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_6_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_6_0.yaml)
-[![WordPress 6.1 Test Suite [PHP7.4-8.2]](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_6_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_6_1.yaml)
-[![WordPress 6.2 Test Suite [PHP7.4-8.2]](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_6_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_6_2.yaml)
+[![WordPress 6.9 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_6_9.yaml)
+[![WordPress 7.0 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_7_0.yaml)
+[![WordPress 7.1 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_7_1.yaml)
+[![WordPress 7.2 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Route/actions/workflows/WP_7_2.yaml)
 
 [![codecov](https://codecov.io/gh/Pink-Crab/Perique-Route/branch/master/graph/badge.svg?token=4yEceIaSFP)](https://codecov.io/gh/Pink-Crab/Perique-Route)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Route/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Route/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/28597827c2a7905e11c7/maintainability)](https://codeclimate.com/github/Pink-Crab/Perique-Route/maintainability)
 
 
 ****
@@ -128,13 +127,14 @@ $route->authentication(function(WP_REST_Request $request): bool{
 });
 ```
 
+### 
 
-[Route Docs](docs/route)
-* [Route::namespace()](docs/route#namespace)
-* [Route::authentication()](docs/route#authentication)
-* [Route::callback()](docs/route#callback)
-* [Route::argument()](docs/route#argument)
-* [Route::with_method()](docs/route#with_method)
+[Route Docs](/module/Route/docs/route)
+* [Route::namespace()](/module/Route/docs/route#namespace)
+* [Route::authentication()](/module/Route/docs/route#authentication)
+* [Route::callback()](/module/Route/docs/route#callback)
+* [Route::argument()](/module/Route/docs/route#argument)
+* [Route::with_method()](/module/Route/docs/route#with_method)
 
 
 ## Route_Group
@@ -150,16 +150,16 @@ $group->post('some_other_callable');
 ```
 > This would then create a group where all routes assigned are created with the above namespace and route.
 
-[Read Group Docs](docs/group)
+[Read Group Docs](/module/Route/docs/group)
 
 *Setters*
-* [Route_Group::post()](docs/group#post-http-method)
-* [Route_Group::get()](docs/group#get-http-method)
-* [Route_Group::patch()](docs/group#patch-http-method)
-* [Route_Group::put()](docs/group#put-http-method)
-* [Route_Group::delete()](docs/group#delete-http-method)
-* [Route_Group::authentication()](docs/group#authentication)
-* [Route_Group::argument()](docs/group#argument)
+* [Route_Group::post()](/module/Route/docs/group#post-http-method)
+* [Route_Group::get()](/module/Route/docs/group#get-http-method)
+* [Route_Group::patch()](/module/Route/docs/group#patch-http-method)
+* [Route_Group::put()](/module/Route/docs/group#put-http-method)
+* [Route_Group::delete()](/module/Route/docs/group#delete-http-method)
+* [Route_Group::authentication()](/module/Route/docs/group#authentication)
+* [Route_Group::argument()](/module/Route/docs/group#argument)
 
 ## Route_Factory
 
@@ -227,6 +227,9 @@ $manager->execute();
 * For Perique 1.0 - 1.3.* use Route 0.1.*
 
 ## Change Log ##
+* 2.1.1 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
+* 2.1.0 Updated to use PinkCrab Perique 2.1
+* 2.0.1 Update dependencies and extended tests to cover WP6.3 & WP6.4
 * 2.0.0 Support for Perique 2.0
 * 1.0.1 Update readme/docs
 * 1.0.0 Update dev testing dependencies for WP6.1, Remove Utils and replace all with FunctionConstructors and updated docs to use `construct_registration_middleware()` rather than being given a constructed instance of the Middleware.

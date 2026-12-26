@@ -1,4 +1,4 @@
-![logo](../../assets/cards/Plugin-Lifecyle.jpg "Pink Crab")
+![logo](../../assets/cards/Plugin-Lifecyle.jpg "PinkCrab Perique Plugin Life Cycle")
 
 # Perique - Plugin Life Cycle 
 
@@ -8,20 +8,19 @@ A module for the PinkCrab Perique Framework which makes it easy to add subscribe
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Perique_Plugin_Life_Cycle?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Perique_Plugin_Life_Cycle)
 
-[![WordPress 5.9 Test Suite [PHP7.4-8.1]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_5_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_5_9.yaml)
-[![WordPress 6.0 Test Suite [PHP7.4-8.1]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_0.yaml)
-[![WordPress 6.1 Test Suite [PHP7.4-8.2]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_1.yaml)
-[![WordPress 6.2 Test Suite [PHP7.4-8.2]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_2.yaml)
+[![WordPress 6.9 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_6_9.yaml)
+[![WordPress 7.0 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_0.yaml)
+[![WordPress 7.1 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_1.yaml)
+[![WordPress 7.2 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle/actions/workflows/WP_7_2.yaml)
 
 [![codecov](https://codecov.io/gh/Pink-Crab/Perique_Plugin_Life_Cycle/branch/master/graph/badge.svg?token=Xucv38xrsa)](https://codecov.io/gh/Pink-Crab/Perique_Plugin_Life_Cycle)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique_Plugin_Life_Cycle/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique_Plugin_Life_Cycle/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/27aa086ac22f0996516a/maintainability)](https://codeclimate.com/github/Pink-Crab/Perique_Plugin_Life_Cycle/maintainability)
 
 
 > Requires  
-> [Perique Plugin Framework 2.0.*](https://perique.info)  
-> Wordpress 5.9+ (tested from WP5.9 to WP6.2)  
-> PHP 7.4+ (tested from PHP7.4 to PHP8.2)  
+> [Perique Plugin Framework 2.1.*](https://perique.info)
+> WordPress 6.6+ (tested from WP6.9 to WP7.2)
+> PHP 8.2+ (tested from PHP8.2 to PHP8.4)
 
 ****
 
@@ -29,7 +28,7 @@ A module for the PinkCrab Perique Framework which makes it easy to add subscribe
 
 Makes for a simple OOP approach to handling WordPress Plugin Life Cycle events such as Activation, Deactivation and Uninstallation.
 
-Connects to an existing instance of the Perique Plugin Framework to make use of the DI container and other shared services. (Please note due to the way these hooks are fired, you may not have full access to your DI Custom Rules, please [read below for more details](#Timings).)
+Connects to an existing instance of the Perique Plugin Framework to make use of the DI container and other shared services. (Please note due to the way these hooks are fired, you may not have full access to your DI Custom Rules, please [read below for more details](#timings).)
 
 ****
 
@@ -62,7 +61,7 @@ $app = (new App_Factory())
 
 You can either pass the `plugin_base_file` as the path to the main plugin file, or if left empty will assume its the file used to create the app instance.
 
-All events can be passed as there class name, should be full namespace, or as a string of the class name.
+All events can be passed as there calss name, should be full namespace, or as a string of the class name.
 
 ## Event Types ##
 
@@ -189,6 +188,8 @@ add_action(
 
 
 ## Change Log ##
+* 2.1.1 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2. Fixed a fatal error when uninstalling a plugin with Uninstall events, caused by an object being saved in the `uninstall_plugins` option.
+* 2.1.0 - Updated for Perique V2.1 and added some additional filters to allow for extending the module.
 * 2.0.1 - Reintroduced the getting the base path from the plugin file, if not defined (thanks @hibernius) and updated dev dependencies.
 * 2.0.0 - Updated for Perique V2 and implements the new Module system.
 * 1.0.0 - *skipped*

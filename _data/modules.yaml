@@ -13,7 +13,7 @@
 - title: BladeOne Templates
   url: /module/BladeOne_Engine/
   github: https://github.com/Pink-Crab/BladeOne_Engine
-  description: A BladeOne implementation of te core Renderable interface. Can be used to create views using Blade Templating for front and backend UI’s.
+  description: A BladeOne implementation of the core Renderable interface. Can be used to create views using Blade Templating for front and backend UI’s.
 
 - title: Admin Menu
   url: /module/Menu_Page/
@@ -43,7 +43,7 @@
 - title: Migrations
   url: /module/Migrations/
   github: https://github.com/Pink-Crab/Perique_Migrations
-  description: Create custom REST routes for your WordPress website with this library which allows for a more conventional (PHP style) way to define single routes and route groups.
+  description: Create, seed and drop custom database tables when your plugin is activated, deactivated or uninstalled. Uses WPDB Migrations and the Plugin Lifecycle module.
 
 - title: Form Components
   url: /module/Form_Components/

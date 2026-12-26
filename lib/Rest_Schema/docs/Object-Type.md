@@ -194,7 +194,7 @@ Control how properties relate to each other. The default relationship is `allOf`
 
 ### ~~`all_of(): self`~~ *(deprecated)*
 
-> **Deprecated in 1.0.0** — no-op. `allOf` is already the default relationship, and WP's REST validator does not honour `allOf` as a combinator anyway. Use `one_of()` / `any_of()` or the root-level [`One_Of_Type` / `Any_Of_Type`](Argument#combinators-vs-unions--one_of_type--any_of_type) classes instead.
+> **Deprecated in 1.0.0** — no-op. `allOf` is already the default relationship, and WP's REST validator does not honour `allOf` as a combinator anyway. Use `one_of()` / `any_of()` or the root-level [`One_Of_Type` / `Any_Of_Type`](/lib/Rest_Schema/docs/Argument#combinators-vs-unions--one_of_type--any_of_type) classes instead.
 
 ### `any_of(): self`
 

@@ -34,7 +34,7 @@ $schema = Schema::on( 'post' )
 
 ### Property Methods
 
-All property methods delegate to the internal `Object_Type`. They follow the same pattern as [Object_Type](Object-Type) properties.
+All property methods delegate to the internal `Object_Type`. They follow the same pattern as [Object_Type](/lib/Rest_Schema/docs/Object-Type) properties.
 
 ```php
 ->string_property( string $name, ?callable $config = null ): self
@@ -66,7 +66,7 @@ $schema = Schema::on( 'settings' )
 
 ### `required_properties( string ...$names ): self`
 
-Mark property names as required at the parent-object level. Forwards to [`Object_Type::required_properties()`](Object-Type#required_properties-string-names-self). Emits a draft-4 style `required: ['a','b']` array in the parsed schema.
+Mark property names as required at the parent-object level. Forwards to [`Object_Type::required_properties()`](/lib/Rest_Schema/docs/Object-Type#required_properties-string-names--self). Emits a draft-4 style `required: ['a','b']` array in the parsed schema.
 
 ```php
 $schema = Schema::on( 'user' )

@@ -1,6 +1,6 @@
 # String Type
 
-`String_Type` is used to define string schema arguments. It extends [Argument](Argument) with string-specific validation constraints.
+`String_Type` is used to define string schema arguments. It extends [Argument](/lib/Rest_Schema/docs/Argument) with string-specific validation constraints.
 
 **Namespace:** `PinkCrab\WP_Rest_Schema\Argument\String_Type`
 

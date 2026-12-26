@@ -6,21 +6,20 @@ A chainable table schema constructor with (WPDB) DB Delta builder built in.
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/WPDB-Table-Builder?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/WPDB-Table-Builder)
 
-[![WP6.6 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_6.yaml)
-[![WP6.7 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_7.yaml)
-[![WP6.8 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_8.yaml)
-[![WP6.9 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_9.yaml)
+[![WP6.9 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_6_9.yaml)
+[![WP7.0 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_7_0.yaml)
+[![WP7.1 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_7_1.yaml)
+[![WP7.2 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB-Table-Builder/actions/workflows/WP_7_2.yaml)
 
 [![codecov](https://codecov.io/gh/Pink-Crab/WPDB-Table-Builder/branch/master/graph/badge.svg?token=UBWL8S4O8L)](https://codecov.io/gh/Pink-Crab/WPDB-Table-Builder)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/WPDB-Table-Builder/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/WPDB-Table-Builder/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/116cab42353b20f4366e/maintainability)](https://codeclimate.com/github/Pink-Crab/WPDB-Table-Builder/maintainability)
 
 
 > **Related Pages**  
-> » [Schema](Schema)  
-> » [Column](Column)  
-> » [Index](Table_Index)  
-> » [Foreign_Key](Foreign_Key)  
+> » [Schema](/lib/Table%20Builder/Schema)  
+> » [Column](/lib/Table%20Builder/Column)  
+> » [Index](/lib/Table%20Builder/Table_Index)  
+> » [Foreign_Key](/lib/Table%20Builder/Foreign_Key)  
 
 
 ## Why?
@@ -63,11 +62,11 @@ $schema_b->column('user')->int(11);
 $schema_b->index('id')->primary();
 $schema_b->index('user')->unique();
 ```
-> [See Schema Docs](Schema)
+> [See Schema Docs](/lib/Table%20Builder/Schema)
 
 ## Columns
 
-The schema is defined from various columns, each column is defined as its own object with a collection of [methods](Column#setters) and [helper/shortcuts](Column#type-helpers-shortcuts)
+The schema is defined from various columns, each column is defined as its own object with a collection of [methods](/lib/Table%20Builder/Column#setters) and [helper/shortcuts](/lib/Table%20Builder/Column#type-helpers-shortcuts)
 
 ## Indexes and Foreign Keys
 
@@ -133,7 +132,7 @@ CREATE TABLE my_table(
 );
 ```
 
-> See [INDEX docs](Table_Index)  
+> See [INDEX docs](/lib/Table%20Builder/Table_Index)  
 
 ### Foreign Key
 Like regular indexes, foreign keys can be assigned to a table. When the table is built, it will assume the reference table exists, so ensure that you create them in the correct order if you are creating all tables at once.
@@ -166,7 +165,7 @@ CREATE TABLE my_table(
 );
 ```
 
-> See [Foreign Key docs](Table_Index)  
+> See [Foreign Key docs](/lib/Table%20Builder/Table_Index)  
 
 
 ## Creating & Dropping Tables
@@ -218,44 +217,36 @@ try{
 http://www.opensource.org/licenses/mit-license.html  
 
 <details markdown="1">
-<summary><strong>All 200 tested combinations</strong> — 5 PHP × 4 WordPress × 10 database — click to expand</summary>
-
-### WordPress 6.6
-
-| PHP \ DB | mysql:9 | mysql:8.4 | mysql:8.0 | mariadb:12 | mariadb:11.8 | mariadb:11.4 | mariadb:11.2 | mariadb:11.0 | mariadb:10.11 | mariadb:10.6 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **8.0** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.1** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.2** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.3** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.4** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-### WordPress 6.7
-
-| PHP \ DB | mysql:9 | mysql:8.4 | mysql:8.0 | mariadb:12 | mariadb:11.8 | mariadb:11.4 | mariadb:11.2 | mariadb:11.0 | mariadb:10.11 | mariadb:10.6 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **8.0** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.1** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.2** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.3** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.4** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-### WordPress 6.8
-
-| PHP \ DB | mysql:9 | mysql:8.4 | mysql:8.0 | mariadb:12 | mariadb:11.8 | mariadb:11.4 | mariadb:11.2 | mariadb:11.0 | mariadb:10.11 | mariadb:10.6 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **8.0** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.1** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.2** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.3** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.4** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+<summary><strong>All 120 tested combinations</strong> — 3 PHP × 4 WordPress × 10 database — click to expand</summary>
 
 ### WordPress 6.9
 
 | PHP \ DB | mysql:9 | mysql:8.4 | mysql:8.0 | mariadb:12 | mariadb:11.8 | mariadb:11.4 | mariadb:11.2 | mariadb:11.0 | mariadb:10.11 | mariadb:10.6 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **8.0** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| **8.1** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **8.2** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **8.3** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **8.4** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+### WordPress 7.0
+
+| PHP \ DB | mysql:9 | mysql:8.4 | mysql:8.0 | mariadb:12 | mariadb:11.8 | mariadb:11.4 | mariadb:11.2 | mariadb:11.0 | mariadb:10.11 | mariadb:10.6 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **8.2** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **8.3** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **8.4** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+### WordPress 7.1
+
+| PHP \ DB | mysql:9 | mysql:8.4 | mysql:8.0 | mariadb:12 | mariadb:11.8 | mariadb:11.4 | mariadb:11.2 | mariadb:11.0 | mariadb:10.11 | mariadb:10.6 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **8.2** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **8.3** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| **8.4** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+### WordPress 7.2
+
+| PHP \ DB | mysql:9 | mysql:8.4 | mysql:8.0 | mariadb:12 | mariadb:11.8 | mariadb:11.4 | mariadb:11.2 | mariadb:11.0 | mariadb:10.11 | mariadb:10.6 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **8.2** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | **8.3** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | **8.4** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -263,6 +254,7 @@ http://www.opensource.org/licenses/mit-license.html
 </details>
 
 ## Change Log ##
+* 1.2.2 - Fixed upgrading an existing table that has a foreign key, which failed as dbDelta read the foreign key as a column. Foreign keys are now added after dbDelta has run. Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
 * 1.2.1 - Updated dev dependencies, PHP min to 8.0, WP test matrix to 6.6–6.9, aligned configs with shared standards.
 * 1.2.0 - Added in helper method for unsigned_big() (thanks [iniznet](https://github.com/iniznet)), updated dev deps and GH pipelines.
 * 1.1.0 - Added JSON column support, fixed precision issue with floating point column, improved docs (with help from [ZebulanStanphill](https://github.com/ZebulanStanphill))
@@ -277,4 +269,3 @@ If you would like to contribute to this project, please feel to create an issue,
 
 > [Glynn Quelch](https://github.com/gin0115/)  
 > [ZebulanStanphill](https://github.com/ZebulanStanphill)
-

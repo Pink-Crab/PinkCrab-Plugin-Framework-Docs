@@ -39,8 +39,8 @@ class Events_Post_Table_Controller implements Hookable {
       * @return void
       */
     public function register( Hook_Loader $loader ): void {
-      $loader->action( "manage_{$this->events->cpt_key}_posts_columns", [$this, 'add_columns'] );
-      $loader->action( "manage_{$this->events->cpt_key}_posts_custom_column", [$this, 'render_tickets_sold_cell'], 10, 2 );
+      $loader->filter( "manage_{$this->events->cpt_key}_posts_columns", [$this, 'add_columns'] );
+      $loader->action( "manage_{$this->events->cpt_key}_posts_custom_column", [$this, 'render_tickets_sold_cell'], 2, 10 );
     }
    
      /**
@@ -65,7 +65,7 @@ class Events_Post_Table_Controller implements Hookable {
        if( $column === self::TICKETS_SOLD_COLUMN ){
           printf(
             '<strong>%d</strong>',
-            count($this->events->tickets_sold($post_id)
+            count($this->events->tickets_sold($post_id))
          );
        }
      }
@@ -73,6 +73,8 @@ class Events_Post_Table_Controller implements Hookable {
 ```
 
 
+
+> The third argument of the `Hook_Loader` methods is the number of arguments and the fourth is the priority, the other way round to `add_action()`.
 
 > Once a class has been created, its just a case of adding the class to the registration array found in `config/registration.php`
 

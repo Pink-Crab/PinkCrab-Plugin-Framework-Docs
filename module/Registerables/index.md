@@ -3,21 +3,21 @@
 # Registerables
 
 
-[![Latest Stable Version](http://poser.pugx.org/pinkcrab/registerables/v)](https://packagist.org/packages/pinkcrab/registerables)
-[![Total Downloads](http://poser.pugx.org/pinkcrab/registerables/downloads)](https://packagist.org/packages/pinkcrab/registerables)
-[![License](http://poser.pugx.org/pinkcrab/registerables/license)](https://packagist.org/packages/pinkcrab/registerables)
-[![PHP Version Require](http://poser.pugx.org/pinkcrab/registerables/require/php)](https://packagist.org/packages/pinkcrab/registerables)
+[![Latest Stable Version](https://poser.pugx.org/pinkcrab/registerables/v)](https://packagist.org/packages/pinkcrab/registerables)
+[![Total Downloads](https://poser.pugx.org/pinkcrab/registerables/downloads)](https://packagist.org/packages/pinkcrab/registerables)
+[![License](https://poser.pugx.org/pinkcrab/registerables/license)](https://packagist.org/packages/pinkcrab/registerables)
+[![PHP Version Require](https://poser.pugx.org/pinkcrab/registerables/require/php)](https://packagist.org/packages/pinkcrab/registerables)
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Perique-Registerables?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Perique-Registerables)
 
-[![WP5.9 [PHP7.4-8.1] Tests](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_5_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_5_9.yaml)
-[![WP6.0 [PHP7.4-8.1] Tests](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_6_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_6_0.yaml)
-[![WP6.1 [PHP7.4-8.2] Tests](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_6_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_6_1.yaml)
-[![WP6.2 [PHP7.4-8.2] Tests](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_6_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_6_2.yaml)
+[![WP6.9 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_6_9.yaml)
+[![WP7.0 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_7_0.yaml)
+[![WP7.1 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_7_1.yaml)
+[![WP7.2 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Registerables/actions/workflows/WP_7_2.yaml)
+
 
 [![codecov](https://codecov.io/gh/Pink-Crab/Perique-Registerables/branch/master/graph/badge.svg?token=R3SB4WDL8Z)](https://codecov.io/gh/Pink-Crab/Perique-Registerables)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Registerables/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Registerables/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/19fd3d66720b0c94424d/maintainability)](https://codeclimate.com/github/Pink-Crab/Perique-Registerables/maintainability)
 
 A collection of Abstract Classes for creating common WordPress fixtures which need registering.
 
@@ -38,8 +38,7 @@ A collection of Abstract Classes for creating common WordPress fixtures which ne
   - [Previous Versions](#previous-versions)
   - [Change Log](#change-log)
 
-> ## For Perique V2.0.*
-
+> ## For Perique V2.1.*
 
 ## Why? ##
 
@@ -76,7 +75,7 @@ class Basic_CPT extends Post_Type {
 }
 ```
  
-[See full Post Type docs](docs/Post-Type)
+[See full Post Type docs](/module/Registerables/docs/Post-Type)
 
 ## Taxonomy
 
@@ -95,7 +94,7 @@ class Basic_Tag_Taxonomy extends Taxonomy {
 }
 ```
 
-[See full Taxonomy Docs](docs/Taxonomy)
+[See full Taxonomy Docs](/module/Registerables/docs/Taxonomy)
 
 ## Meta Box
 
@@ -157,7 +156,7 @@ class My_CPT extends Post_Type {
 }
 ```
 
-[See full Meta Box Docs](docs/Meta_Box)
+[See full Meta Box Docs](/module/Registerables/docs/Meta_Box)
 
 ### Shared Meta Boxes
 
@@ -199,7 +198,7 @@ class Acme_Meta_Box extends Shared_Meta_Box_Controller {
   }
 }
 ```
-**[Defining Meta Data](docs/Post-Type#registering-meta_data)**
+**[Defining Meta Data](/module/Registerables/docs/Post-Type#registering-meta_data)**
 
 > The above Meta Box would be shown on both `acme_post_type_a` and `acme_post_type_b`  
 > You can also inject any dependencies via the constructor too.
@@ -227,16 +226,15 @@ class Additional_Post_Meta extends Additional_Meta_Data_Controller {
 }
 ```
 
-[See full Meta Data Docs](docs/Meta_Data)  
+[See full Meta Data Docs](/module/Registerables/docs/Meta_Data)  
 
-You can also define MetaData for [Post Types](docs/Post-Type#registering-meta_data) and [Taxonomies](docs/Taxonomy#registering-meta_data) when creating them.
+You can also define MetaData for [Post Types](/module/Registerables/docs/Post-Type#registering-meta_data) and [Taxonomies](/module/Registerables/docs/Taxonomy#registering-meta_data) when creating them.
 
 ### Additional_Meta_Data_Controller
 
-To register standalone Meta_Data, you can use the `Additional_Meta_Data_Controller` which has a single method `meta_data(array $meta_data): array`. Like in the [example above](#meta-data), you add your Meta_Data instances to the array and return.
+To register standalone Meta_Data, you can use the `Additional_Meta_Data_Controller` which has a single method `meta_data(array $meta_data): array`. Like in the [example above](#metadata), you add your Meta_Data instances to the array and return.
 
 The class has an empty constructor, so you can easily inject dependencies in and make use of the `App_Config` meta options.
-
 
 ## Example
 
@@ -272,6 +270,10 @@ http://www.opensource.org/licenses/mit-license.html
 * For Perique 1.0.* - 1.2.* please use Registerables version 0.8.*  
 
 ## Change Log ##
+* 2.1.2 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2. Fixed a type error when a shared meta box uses a `WP_Screen` as its screen.
+* 2.1.1 - Fixed incorrect rewrite conversion in Post_Type definition to accept bool or array.
+* 2.1.0 - Added support for Perique 2.1.x, updated dev deps to WP6.7 and added in missing test suites.
+* 2.0.2 - Bumped dependencies and extended tests to cover WP 6.3 & 6.4
 * 2.0.1 - Bumped dependencies for WP PHPStan, PHPUnit and updated the docs with links to example project.
 * 2.0.0 - Bumped support for Perique 2.0.0, added `Regiserable` module, but no other changes needed.
 * 1.0.0 - Bumped support for Perique 1.4.0 and finally released as 1.0.0
@@ -304,5 +306,3 @@ http://www.opensource.org/licenses/mit-license.html
 * 0.3.1 - Extended tests for 100 coverage.
 * 0.3.0 - Finalised the move to composer, v2 was skipped as larger internal changes made. External API remained unchanged
 * 0.2.beta - Moved to composer, removed Guzzle for nyholm ps7 in its place. Uses HTTP helper for PS7 responses and tests now include form-urlencode requests.
-
-

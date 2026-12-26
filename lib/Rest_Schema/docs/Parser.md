@@ -185,7 +185,7 @@ The parser maps builder methods to WordPress schema keywords:
 |-------------------|---------------|
 | `register_rest_route()` `args` | `Argument_Parser::for_route()` |
 | `register_post_meta()` `show_in_rest.schema` | `Argument_Parser::for_meta_data()` |
-| `WP_REST_Controller::get_item_schema()` | Use [Schema builder](Schema) instead |
+| `WP_REST_Controller::get_item_schema()` | Use [Schema builder](/lib/Rest_Schema/docs/Schema) instead |
 | Custom / manual usage | `Argument_Parser::as_array()` or `as_single()` |
 
 ---
