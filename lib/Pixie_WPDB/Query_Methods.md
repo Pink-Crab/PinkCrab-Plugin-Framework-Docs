@@ -1374,6 +1374,232 @@ QB::table('foo')
 
 ---
 
+# whereColumn()
+> _Since v1.0.0_
+
+Compares one column to another. Also has `orWhereColumn()`.
+
+```php
+public function whereColumn(string|Raw|array $first, string|Raw|null $operator = null, string|Raw|null $second = null): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('orders')->whereColumn('price', '>', 'cost');
+// SELECT * FROM orders WHERE price > cost
+
+QB::table('orders')->whereColumn([['price', '>', 'cost'], ['sold_by', 'packed_by']]);
+// SELECT * FROM orders WHERE (price > cost AND sold_by = packed_by)
+```
+
+# whereNotBetween()
+> _Since v1.0.0_
+
+Keeps rows where the value is outside of a range. Also has `orWhereNotBetween()`.
+
+```php
+public function whereNotBetween(string|Raw $key, mixed $valueFrom, mixed $valueTo): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('players')->whereNotBetween('goals', 10, 20);
+// SELECT * FROM players WHERE goals NOT BETWEEN 10 AND 20
+```
+
+# whereLike()
+> _Since v1.0.0_
+
+Matches a pattern, where `%` is any text and `_` is any single character. Also has `orWhereLike()`, `whereNotLike()` and `orWhereNotLike()`.
+
+```php
+public function whereLike(string|Raw $key, string $value, bool $caseSensitive = false): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('users')->whereLike('name', 'sam%');
+// SELECT * FROM users WHERE name LIKE 'sam%'
+
+QB::table('users')->whereLike('name', 'Sam%', true);
+// SELECT * FROM users WHERE name LIKE BINARY 'Sam%'
+```
+> Use `$wpdb->esc_like()` on text from a user, so any `%` or `_` in it is matched as written.
+
+# whereAny()
+> _Since v1.0.0_
+
+Keeps rows where at least one of the columns matches. `whereAll()` needs every column to match. Also has `orWhereAny()` and `orWhereAll()`.
+
+```php
+public function whereAny(array $columns, mixed $operator = null, mixed $value = null): QueryBuilderHandler
+public function whereAll(array $columns, mixed $operator = null, mixed $value = null): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('users')->whereAny(['name', 'email'], 'LIKE', '%sam%');
+// SELECT * FROM users WHERE (name LIKE '%sam%' OR email LIKE '%sam%')
+
+QB::table('users')->whereAll(['confirmed', 'active'], 1);
+// SELECT * FROM users WHERE (confirmed = 1 AND active = 1)
+```
+
+# whereFullText()
+> _Since v1.0.0_
+
+Searches one or more columns that share a `FULLTEXT` index. Also has `orWhereFullText()`.
+
+```php
+public function whereFullText(string|Raw|array $columns, string $search, bool $boolean = false): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('posts')->whereFullText(['title', 'body'], 'carp fishing');
+// SELECT * FROM posts WHERE MATCH (title, body) AGAINST ('carp fishing' IN NATURAL LANGUAGE MODE)
+
+QB::table('posts')->whereFullText('title', '+carp -pike', true);
+// SELECT * FROM posts WHERE MATCH (title) AGAINST ('+carp -pike' IN BOOLEAN MODE)
+```
+
+# whereTime()
+> _Since v1.0.0_
+
+Compares the time part of a column. Also has `orWhereTime()`.
+
+```php
+public function whereTime(string|Raw $key, mixed $operator = null, mixed $value = null): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('visits')->whereTime('started', '>=', '09:00:00');
+// SELECT * FROM visits WHERE TIME(started) >= '09:00:00'
+```
+> `whereDate()`, `whereDay()`, `whereMonth()` and `whereYear()` also have an `or` version: `orWhereDate()`, `orWhereDay()`, `orWhereMonth()` and `orWhereYear()`.
+
+# whereRaw()
+> _Since v1.0.0_
+
+Adds a condition written as SQL. Use `%s`, `%d` and `%f` for the values. Also has `orWhereRaw()`.
+
+```php
+public function whereRaw(string|Raw $sql, array $bindings = []): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('orders')->whereRaw('price * quantity > %d', [100]);
+// SELECT * FROM orders WHERE price * quantity > 100
+```
+> Never put a value from a user straight into the SQL, always use a placeholder.
+
+# havingBetween()
+> _Since v1.0.0_
+
+Keeps groups where the value is in a range. Also has `orHavingBetween()`.
+
+```php
+public function havingBetween(string|Raw $key, mixed $valueFrom, mixed $valueTo): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('orders')
+    ->select(['customer_id', 'SUM(price)' => 'spent'])
+    ->groupBy('customer_id')
+    ->havingBetween('spent', 50, 100);
+// SELECT customer_id, SUM(price) AS spent FROM orders GROUP BY customer_id HAVING spent BETWEEN 50 AND 100
+```
+
+## havingNull()
+> _Since v1.0.0_
+
+Keeps groups where the value is `NULL`. Also has `orHavingNull()`, `havingNotNull()` and `orHavingNotNull()`.
+
+```php
+public function havingNull(string|Raw $key): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('orders')->select('voucher')->groupBy('voucher')->havingNotNull('voucher');
+// SELECT voucher FROM orders GROUP BY voucher HAVING voucher IS NOT NULL
+```
+
+## havingRaw()
+> _Since v1.0.0_
+
+Adds a `HAVING` condition written as SQL. Also has `orHavingRaw()`.
+
+```php
+public function havingRaw(string|Raw $sql, array $bindings = []): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('orders')->select('customer_id')->groupBy('customer_id')->havingRaw('COUNT(*) > %d', [5]);
+// SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) > 5
+```
+
+# latest()
+> _Since v1.0.0_
+
+Orders by newest first. `oldest()` orders by oldest first.
+
+```php
+public function latest(string|Raw $column = 'created_at'): QueryBuilderHandler
+public function oldest(string|Raw $column = 'created_at'): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('posts')->latest();
+// SELECT * FROM posts ORDER BY created_at DESC
+
+QB::table('posts')->oldest('published');
+// SELECT * FROM posts ORDER BY published ASC
+```
+
+## inRandomOrder()
+> _Since v1.0.0_
+
+Orders the rows at random. The same seed gives the same order each time.
+
+```php
+public function inRandomOrder(?int $seed = null): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('quotes')->inRandomOrder()->limit(1);
+// SELECT * FROM quotes ORDER BY RAND() ASC LIMIT 1
+```
+
+## reorder()
+> _Since v1.0.0_
+
+Removes the order, and optionally sets a new one.
+
+```php
+public function reorder(string|Raw|null $column = null, string $direction = 'ASC'): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('posts')->orderBy('title')->reorder('id', 'DESC');
+// SELECT * FROM posts ORDER BY id DESC
+```
+
+# lockForUpdate()
+> _Since v1.0.0_
+
+Stops other transactions reading or changing the selected rows until yours ends. `sharedLock()` lets them read, but not change them.
+
+```php
+public function lockForUpdate(): QueryBuilderHandler
+public function sharedLock(): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('stock')->where('id', 1)->lockForUpdate();
+// SELECT * FROM stock WHERE id = 1 FOR UPDATE
+
+QB::table('stock')->where('id', 1)->sharedLock();
+// SELECT * FROM stock WHERE id = 1 LOCK IN SHARE MODE
+```
+> These only have an effect inside a [transaction](/lib/Pixie_WPDB/Transactions), and can not be used with a union.
+
+---
+
 # newQuery()
 
 Creates a new, empty query builder using the same connection. A different connection can be passed.

@@ -125,3 +125,78 @@ QB::able('foo')
 QB::table('foo')
     ->join('bar', function($builder){...}, null, null, 'STRAIGHT_JOIN')
 ```
+
+---
+
+# Sub Query Methods
+> _Since v1.0.0_
+
+Each of these takes another query, which can be a query builder, a `Raw` expression, SQL, or a closure that is given a new builder.
+
+## whereExists()
+> _Since v1.0.0_
+
+Keeps rows where the sub query finds something. Also has `orWhereExists()`, `whereNotExists()` and `orWhereNotExists()`.
+
+```php
+public function whereExists(Closure|QueryBuilderHandler|Raw|string $query): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('users')->whereExists(function (QueryBuilderHandler $query): void {
+    $query->from('orders')->whereColumn('orders.user_id', 'users.id');
+});
+// SELECT * FROM users WHERE EXISTS (SELECT * FROM orders WHERE orders.user_id = users.id)
+```
+
+## fromSub()
+> _Since v1.0.0_
+
+Selects from the results of another query.
+
+```php
+public function fromSub(Closure|QueryBuilderHandler|Raw|string $query, string $as): QueryBuilderHandler
+```
+**Usage**
+```php
+$totals = QB::table('orders')->select(['user_id', 'SUM(price)' => 'spent'])->groupBy('user_id');
+
+QB::table('orders')->fromSub($totals, 'totals')->where('spent', '>', 100);
+// SELECT * FROM (SELECT user_id, SUM(price) AS spent FROM orders GROUP BY user_id) AS totals WHERE spent > 100
+```
+
+## joinSub()
+> _Since v1.0.0_
+
+Joins the results of another query. Also has `leftJoinSub()` and `rightJoinSub()`.
+
+```php
+public function joinSub(Closure|QueryBuilderHandler|Raw|string $query, string $as, string|Raw|Closure $key, ?string $operator = null, mixed $value = null, string $type = 'inner'): QueryBuilderHandler
+```
+**Usage**
+```php
+$latest = QB::table('orders')->select(['user_id', 'MAX(id)' => 'order_id'])->groupBy('user_id');
+
+QB::table('users')->joinSub($latest, 'latest', 'latest.user_id', '=', 'users.id');
+// SELECT * FROM users INNER JOIN (SELECT user_id, MAX(id) AS order_id FROM orders GROUP BY user_id) AS latest ON latest.user_id = users.id
+```
+> If the connection has a prefix, the alias is given it too. Use `latest.user_id` as normal, but include the prefix in any raw SQL.
+
+# Unions
+## union()
+> _Since v1.0.0_
+
+Adds the rows of another query, without duplicates. `unionAll()` keeps the duplicates. Any order or limit applies to the whole result.
+
+```php
+public function union(Closure|QueryBuilderHandler|Raw|string $query): QueryBuilderHandler
+public function unionAll(Closure|QueryBuilderHandler|Raw|string $query): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('members')->select('email')
+    ->union(QB::table('subscribers')->select('email'))
+    ->orderBy('email');
+// SELECT email FROM members UNION SELECT email FROM subscribers ORDER BY email ASC
+```
+> Both queries must select the same number of columns.

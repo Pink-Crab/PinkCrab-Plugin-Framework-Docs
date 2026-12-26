@@ -434,3 +434,37 @@ $qb->jsonExpression()->mergePatch('data', ['active' => true]);
 $qb->jsonExpression()->remove('data', ['legacy']);
 // JSON_REMOVE(data, "$.legacy")
 ```
+
+---
+
+# whereJsonContains()
+> _Since v1.0.0_
+
+Keeps rows where the JSON holds a value. Use arrows for the path. Also has `orWhereJsonContains()`, `whereJsonDoesntContain()` and `orWhereJsonDoesntContain()`.
+
+```php
+public function whereJsonContains(string|Raw $column, mixed $value): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('posts')->whereJsonContains('data->sizes', 5);
+// SELECT * FROM posts WHERE JSON_CONTAINS(data, '5', '$.sizes')
+
+// Rows with every value in the list.
+QB::table('posts')->whereJsonContains('data->sizes', [5, 8]);
+// SELECT * FROM posts WHERE JSON_CONTAINS(data, '[5,8]', '$.sizes')
+```
+
+# whereJsonLength()
+> _Since v1.0.0_
+
+Compares how many items a JSON array or object holds. Also has `orWhereJsonLength()`.
+
+```php
+public function whereJsonLength(string|Raw $column, mixed $operator = null, mixed $value = null): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('posts')->whereJsonLength('data->tags', '>', 2);
+// SELECT * FROM posts WHERE JSON_LENGTH(data, '$.tags') > 2
+```
