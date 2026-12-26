@@ -59,3 +59,8 @@
   url: /lib/WPDB_Migrations/
   github: https://github.com/Pink-Crab/WPDB_Migrations
   description: A system for creating database migrations with WordPress. Wraps the Table Builder to handle table creation, seeding, and drops with a migration log so each change runs only once.
+
+- title: Memoize
+  url: /lib/Memoize
+  github: https://github.com/Pink-Crab/Memoize
+  description: A small trait which gives a class its own cache, so slow calls made with the same arguments only run once per request.
