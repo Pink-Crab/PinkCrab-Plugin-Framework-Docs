@@ -12,7 +12,7 @@ parent: Setup
 WordPress development involves lots of keys, slugs, namespaces and paths, lots of them. App_Config gives an injectable container for holding your keys.
 
 {: .bg-blue-000 .text-grey-lt-000 .p-2 .rounded .mb-4 .text-sm .font-mono  .leading-normal}
-> Both the **plugin** and **view** paths/urls are defined when the App is setup, they can be overwritten in the settings.php file, but this will not effect internal operations of the plugin. These ideally should be only be configured using the **App_Factory**
+> Both the **plugin** and **view** paths/urls are defined when the App is setup, and can not be changed from the settings.php file. The base path is passed to the **App_Factory** and the view path is set using `set_base_view_path()`
 
 
 ## Example Setup
@@ -74,7 +74,7 @@ return array(
 
 ## Paths
 
-The values set by default \(plugin, view, assets, upload\_root & upload\_current\) are the only values that can be called. Any additional keys added, will be stripped, use Additional for any extra values.
+The values set by default \(plugin, view, assets, upload\_root & upload\_current\) are always available. The plugin and view values are set by the App, the others can be overwritten and extra keys can be added.
 
 ### Default Values
 * `$path['plugin'] = {$base_path}`
@@ -126,7 +126,7 @@ App::config('path','upload_root'); // "/path/to/wp-content/uploads/"
 
 ## URLs
 
-The values set by default \(plugin, view, assets, upload\_root & upload\_current\) are the only values that can be called. Any additional keys added, will be stripped, use Additional for any extra values.
+The values set by default \(plugin, view, assets, upload\_root & upload\_current\) are always available. The plugin and view values are set by the App, the others can be overwritten and extra keys can be added.
 
 ### Default Values
 * `$url['plugin'] = {$base_url}`
@@ -139,12 +139,12 @@ Paths can either be retrieved as a full array or by key.
 
 ```php
 /**
- * Gets a path with trailing slash.
+ * Gets a url with trailing slash.
  *
- * @param string|null $path
+ * @param string|null $url
  * @return array<string, mixed>|string|null
  */
-public function url( ?string $path = null, ?string $default_value = null )
+public function url( ?string $url = null, ?string $default_value = null )
 ```
 
 * If called with no arguments `url()`, will return the paths array. 
@@ -268,7 +268,7 @@ A simple key =&gt; value set can be added for database tables, allowing for dyna
 public function db_tables( string $name ): string
 ```
 
-If a key is called which is not defined, it will throw and OutOfBoundsException.
+If a key is called which is not defined, it will throw an OutOfBoundsException.
 
 ```php
 // file - config/settings.php
@@ -283,7 +283,7 @@ return array(
 // Usage  Via Dependency Injection 
  class Foo {
     protected $config;
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     public function something(){
@@ -316,7 +316,7 @@ return [
 ];
 ```
 
-Now anywhere in our code, we can access these values using the post\_type\(\) 
+Now anywhere in our code, we can access these values using the post\_types\(\) 
 
 ```php
 /**
@@ -337,21 +337,21 @@ Whatever key you set your slug, will be the key used to access it.
 class Foo {
     protected $config;
     
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     
     public function something(){
-        $this->config->post_type('product'); // "acme_plugin_product"
+        $this->config->post_types('product'); // "acme_plugin_product"
     }
 }
 
 // Via Config Proxy Class
-Config::post_type('product'); // "acme_plugin_product"
+Config::post_types('product'); // "acme_plugin_product"
 
 
 // Via App Helper
-App::config('post_type','product'); // "acme_plugin_product"
+App::config('post_types','product'); // "acme_plugin_product"
 ```
 
 > OutOfBoundsException will be thrown if a post type is called, that doesnt exist.
@@ -359,18 +359,18 @@ App::config('post_type','product'); // "acme_plugin_product"
 
 ## Taxonomies
 
-**Taxonmies** are added as a key value pair for the taxonomy slug.
+**Taxonomies** are added as a key value pair for the taxonomy slug.
 ```php
 return [
     ....
-    'taxonmies' => [
+    'taxonomies' => [
         'order_type' => 'acme_plugin_order_type'
     ],
     ....
 ];
 ```
 
-Now anywhere in our code, we can access these values using the taxonmies\(\) 
+Now anywhere in our code, we can access these values using the taxonomies\(\) 
 
 ```php
 /**
@@ -390,7 +390,7 @@ Whatever key you set your slug and will be the key used to access it.
 class Foo {
     protected $config;
     
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     
@@ -410,7 +410,7 @@ App::config('taxonomies','order_type'); // "acme_plugin_order_type"
 
 ## Meta
 
-It is possible to define post, term and user meta keys. This allows for the prefixing and shortenting keys.
+It is possible to define post, term and user meta keys. This allows for the prefixing and shortening of keys.
 
 ### Post Meta
 ```php
@@ -443,7 +443,7 @@ public function post_meta( string $key )
 class Foo {
     protected $config;
     
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     
@@ -489,7 +489,7 @@ public function term_meta( string $key )
 class Foo {
     protected $config;
     
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     
@@ -536,7 +536,7 @@ public function user_meta( string $key )
 class Foo {
     protected $config;
     
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     
@@ -551,8 +551,8 @@ Config::user_meta('baz'); // "acme_plugin_baz"
 // Via App Helper
 App::config('user_meta','baz'); // "acme_plugin_baz"
 ```
-### Costants
-There are 3 constants that can be used when defining meta data. These constants are used when retriving the value, so using these constants avoids the risk of mistyping.
+### Constants
+There are 3 constants that can be used when defining meta data. These constants are used when retrieving the value, so using these constants avoids the risk of mistyping.
 
 ```php
 return [
@@ -597,14 +597,14 @@ public function additional( string $key, ?string $default_value = null )
 ```
 
 * Calling $app_config->additional('key1'); // 'value1'
-* Calling $app_config->key1; // 'value' *Please note this only works with unique keys which are not **paths**, **namespaces**, **plugin**, **taxonomies**, **post_types**, **meta**, **db_table** or **additional***
+* Calling $app_config->key1; // 'value1' *Please note this only works with unique keys which are not **paths**, **namespaces**, **plugin**, **taxonomies**, **post_types**, **meta**, **db_tables** or **additional***
 
 ```php
 // Via Dependency Injection
 class Foo {
     protected $config;
     
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     
@@ -620,7 +620,7 @@ Config::additional('key1'); // "value1"
 App::config('additional','key2'); // "value2"
 
 // Via magic __get() method.
-$app_config->key; // "value1"
+$app_config->key1; // "value1"
  
 ```
 
@@ -628,7 +628,7 @@ $app_config->key; // "value1"
 
 This allows the setting of the plugin details to the app config. Version will default to 0.1.0 if not set, and wpdb_prefix is automatically set based on the `$GLOBAL` wpdb instance.
 
-*At present only version can be accessed, this will be extended in later versions*
+The values are accessed using `version()` and `wpdb_prefix()`.
 
 ```php
 return [
@@ -659,7 +659,7 @@ public function version(): string
 class Foo {
     protected $config;
     
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     
@@ -692,11 +692,12 @@ public function wpdb_prefix(): string
 class Foo {
     protected $config;
     
-    public function __constuct(App_Config $config){
+    public function __construct(App_Config $config){
         $this->config = $config;
     }
     
     public function something(){
+        global $wpdb;
         $wpdb->query("SELECT * FROM {$this->config->wpdb_prefix()}posts");
     }
 }
@@ -711,7 +712,7 @@ App::config('wpdb_prefix'); // 'wp_'
 
 ## Additional Helpers
 
-These are convenience methods for working with the most common path/url and meta values. None of them take a key argument.
+These are convenience methods for working with the most common path/url and meta values.
 
 ### Path / URL shortcuts
 

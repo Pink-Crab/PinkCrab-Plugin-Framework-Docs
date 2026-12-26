@@ -37,20 +37,20 @@ There are a number of `Interfaces` which can be added to a class and a defined m
 | `PinkCrab\Perique\Interfaces\Inject_App_Config` | `set_app_config` | Injects the App_Config Instance |
 | `PinkCrab\Perique\Interfaces\Inject_Hook_Loader` | `set_hook_loader` | Injects the Hook_Loader Instance |
 
-We have a matching set of traits which can also be used, these defined a setter and property for the class.
+We have a matching set of traits which can also be used, these define a setter and property for the class.
 
 | Trait | Property | Description |
 | :------------- | :------------- | :------------- |
 | `PinkCrab\Perique\Services\Container_Aware_Traits\Inject_DI_Container_Aware` | `$di_container` | DI Container Instance |
 | `PinkCrab\Perique\Services\Container_Aware_Traits\Inject_App_Config_Aware` | `$app_config` | App_Config Instance |
-| `PinkCrab\Perique\Services\Container_Aware_Traits\Inject_Hook_Loader_Aware` | `$hook_loader` | Hook_Loader Instance |
+| `PinkCrab\Perique\Services\Container_Aware_Traits\Inject_Hook_Loader_Aware` | `$loader` | Hook_Loader Instance |
 
 ```php
 class Foo implements Inject_App_Config, Inject_Hook_Loader{
     use Inject_App_Config_Aware, Inject_Hook_Loader_Aware;
 
     public function bar(){
-        $this->hook_loader->add('init', function(){
+        $this->loader->action('init', function(){
             echo $this->app_config->additional('foo');
         });
     }

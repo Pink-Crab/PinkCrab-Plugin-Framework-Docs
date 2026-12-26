@@ -62,7 +62,7 @@ return array(
 ```
 > Now whenever we inject `Class_A` as a dependency, we will get `DB_Cache` and for `Class_B` we will get `File_Cache`. 
  
-Of course any other dependency we create will need to be defined as above, which while giving us a very verbose representation of our dependencies, its no ideal for development.
+Of course any other dependency we create will need to be defined as above, which while giving us a very verbose representation of our dependencies, is not ideal for development.
 
 **Using a global fallback**
 To get around having to define every unique implementation, we can use a mix of global and class definitions. To do this, we just need to define our fallback as a global and any class which doesnt have a custom rule, will use this.
@@ -95,7 +95,7 @@ When defining a rule for an interface, you can also define an instance to be use
 return array(
    Class_A::class => array(
         'substitutions' => array(
-            Cache::class => new DB_Cache('some_setup),
+            Cache::class => new DB_Cache('some_setup'),
         ),
     ),
 )
@@ -169,16 +169,16 @@ class Class_C{
 }
 ```
 
-Rules can be set for each argument, allowing you to define which instance will be used.
+The values are listed under `constructParams`, in the same order as the constructor's arguments.
 
 ```php
 // @file config/dependencies.php
 
 return array(
     Class_C::class => array(
-        'substitutions' => array(
-            $arg1 => 'some_value',
-            $arg2 => 'some_other_value',
+        'constructParams' => array(
+            'some_value',       // $arg1
+            'some_other_value', // $arg2
         ),
     ),
 );
@@ -211,13 +211,13 @@ Any method can be called, as long as it is public.
 
 return array(
     Class_D::class => array(
-        'substitutions' => array(
-            $arg1 => 'const_value',
-            $arg2 => 'const_other_value',
+        'constructParams' => array(
+            'const_value',       // $arg1
+            'const_other_value', // $arg2
         ),
         'call' => array(
-            array( 'setup' => array() ),
-            array( 'setup2' => array('some_value', 'some_other_value') ),
+            array( 'setup', array() ),
+            array( 'setup2', array('some_value', 'some_other_value') ),
         ),
     ),
 );
@@ -252,13 +252,13 @@ class Class_D{
 
 return array(
     Class_D::class => array(
-        'substitutions' => array(
-            $arg1 => 'const_value',
-            $arg2 => 'const_other_value',
+        'constructParams' => array(
+            'const_value',       // $arg1
+            'const_other_value', // $arg2
         ),
         'call' => array(
-            array( 'setup' => array(), \Dice\Dice::CHAIN_CALL ),
-            array( 'setup2' => array('some_value', 'some_other_value'), \Dice\Dice::CHAIN_CALL ),
+            array( 'setup', array(), \Dice\Dice::CHAIN_CALL ),
+            array( 'setup2', array('some_value', 'some_other_value'), \Dice\Dice::CHAIN_CALL ),
         ),
     ),
 );

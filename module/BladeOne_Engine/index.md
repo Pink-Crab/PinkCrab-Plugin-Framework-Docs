@@ -1,3 +1,4 @@
+{% raw %}
 ![logo](docs/Perique_BladeOne_Card.png "Perique BladeOne Engine")
 # BladeOne_Engine
 A BladeOne Engine for the PinkCrab Renderable Interface.
@@ -9,14 +10,13 @@ A BladeOne Engine for the PinkCrab Renderable Interface.
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/BladeOne_Engine?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/BladeOne_Engine)
 
-[![WP6.6 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_6.yaml)
-[![WP6.7 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_7.yaml)
-[![WP6.8 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_8.yaml)
-[![WP6.9 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_9.yaml)
+[![WP6.9 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_6_9.yaml)
+[![WP7.0 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_0.yaml)
+[![WP7.1 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_1.yaml)
+[![WP7.2 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/BladeOne_Engine/actions/workflows/WP_7_2.yaml)
 
 [![codecov](https://codecov.io/gh/Pink-Crab/BladeOne_Engine/branch/master/graph/badge.svg?token=jYyPg3FOSN)](https://codecov.io/gh/Pink-Crab/BladeOne_Engine)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/BladeOne_Engine/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/BladeOne_Engine/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/9d4a3c4c0a3e97b8dc34/maintainability)](https://codeclimate.com/github/Pink-Crab/BladeOne_Engine/maintainability)
 
 
 > Supports and tested with the PinkCrab Perique Framework versions 2.1.*
@@ -36,7 +36,7 @@ Out of the box, you can just include the BladeOne module when you are booting Pe
 ```php
 // Bootstrap for Perique follows as normal.. 
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class)
    // Rest of setup
    ->boot();
@@ -96,7 +96,7 @@ As with all other modules, BladeOne can be configured by passing a `\Closure` as
 ```php
 // Bootstrap for Perique follows as normal..
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class, function( BladeOne $blade ) {
       // Module config.
       $blade
@@ -132,7 +132,7 @@ $app = ( new App_Factory('path/to/project/root') )
 
 ```php
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class, fn( BladeOne $blade ) => $blade
       ->template_path('path/to/custom/views')
       ->compiled_path('path/to/custom/cache')
@@ -159,7 +159,7 @@ class BladeOneConfig {
 }
 
 $app = ( new App_Factory('path/to/project/root') )
-   ->default_config()
+   ->default_setup()
    ->module(BladeOne::class, new BladeOneConfig() )
    ->boot();
 ```
@@ -168,53 +168,53 @@ $app = ( new App_Factory('path/to/project/root') )
 ## BladeOne_Module Config
 
 You can call the following methods on the BladeOne Module to configure the BladeOne Module.
-* [template_path](docs/BladeOne-Module#public-function-template_path-string-template_path-)
-* [compiled_path](docs/BladeOne-Module#public-function-compiled_path-string-compiled_path-)
-* [mode](docs/BladeOne-Module#public-function-mode-int-mode-)
-* [comment_mode](docs/BladeOne-Module#public-function-comment_mode-int-mode)
-* [config](docs/BladeOne-Module#public-function-configcallable-config)
+* [template_path](/module/BladeOne_Engine/docs/BladeOne-Module#public-function-template_path-string-template_path-)
+* [compiled_path](/module/BladeOne_Engine/docs/BladeOne-Module#public-function-compiled_path-string-compiled_path-)
+* [mode](/module/BladeOne_Engine/docs/BladeOne-Module#public-function-mode-int-mode-)
+* [comment_mode](/module/BladeOne_Engine/docs/BladeOne-Module#public-function-comment_mode-int-mode)
+* [config](/module/BladeOne_Engine/docs/BladeOne-Module#public-function-configcallable-config)
 
 ## BladeOne_Engine Config
 
 You can call the following methods on the BladeOne_Engine to configure the BladeOne_Engine.
-* [allow_pipe](docs/BladeOne-Engine#public-function-allow_pipe-bool-bool--true-)
-* [directive](docs/BladeOne-Engine#public-function-directive-string-name-callable-handler-)
-* [directive_rt](/docs/BladeOne-Engine#public-function-directive_rt-string-name-callable-handler)
-* [add_include](docs/BladeOne-Engine#public-function-add_include-view-alias--null-)
-* [add_class_alias](docs/BladeOne-Engine#public-function-add_alias_classes-alias_name-class_with_namespace-)
-* [share](docs/BladeOne-Engine#public-function-share-stringarray-var_name-value--null-)
-* [set_file_extension](docs/BladeOne-Engine#public-function-set_file_extension-string-file_extension-)
-* [set_compiled_extension](docs/BladeOne-Engine#public-function-set_compiled_extension-string-file_extension-)
-* [set_esc_function](docs/BladeOne-Engine#public-function-set_esc_function-callable-esc-)
+* [allow_pipe](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-allow_pipe-bool-bool--true-)
+* [directive](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-directive-string-name-callable-handler-)
+* [directive_rt](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-directive_rt-string-name-callable-handler)
+* [add_include](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-add_include-view-alias--null-)
+* [add_class_alias](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-add_alias_classes-alias_name-class_with_namespace-)
+* [share](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-share-stringarray-var_name-value--null-)
+* [set_file_extension](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-set_file_extension-string-file_extension-)
+* [set_compiled_extension](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-set_compiled_extension-string-file_extension-)
+* [set_esc_function](/module/BladeOne_Engine/docs/BladeOne-Engine#public-function-set_esc_function-callable-esc-)
 
 ## Blade Templating
 
 Most Blade features are present, to see the full docs please visit the [EFTEC/BladeOne wiki](https://github.com/EFTEC/BladeOne/wiki)
 
-* Echo data [escaped](docs/Bladeone-Template-Useage#echo-string-escaped) or [unescaped](docs/Bladeone-Template-Useage#echo-string-unescaped)
-* [Call PHP Function](docs/Bladeone-Template-Useage#calling-php-functions)
-* [Running PHP Block](docs/Bladeone-Template-Useage#running-php-blocks)
+* Echo data [escaped](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#echo-string-escaped) or [unescaped](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#echo-string-unescaped)
+* [Call PHP Function](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#calling-php-functions)
+* [Running PHP Block](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#running-php-blocks)
 * *Conditionals*
-  * [if, elseif, else](docs/Bladeone-Template-Useage#if-statements)
-  * [switch](docs/Bladeone-Template-Useage#switch-statements)
+  * [if, elseif, else](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#if-statements)
+  * [switch](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#switch-statements)
 * *Loops*
-  * [for](docs/Bladeone-Template-Useage#for-loops)
-  * [foreach](docs/Bladeone-Template-Useage#foreach-loops)  
-  * [forelse](docs/Bladeone-Template-Useage#forelse-loops)
-  * [while](docs/Bladeone-Template-Useage#while-loops)
-* [include](docs/Bladeone-Template-Useage#include)
-* [form](docs/Bladeone-Template-Useage#form)
-* [auth](docs/Bladeone-Template-Useage#auth)
-* [permissions](docs/Bladeone-Template-Useage#permissions)
+  * [for](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#for-loops)
+  * [foreach](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#foreach-loops)  
+  * [forelse](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#forelse-loops)
+  * [while](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#while-loops)
+* [include](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#include)
+* [form](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#form)
+* [auth](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#auth)
+* [permissions](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#permissions)
 
 
 ## Included Components
 
 Out of the box PinkCrab_BladeOne comes with the BladeOneHTML trait added, giving access all HTML components.
 * [BladeOneHTML](https://github.com/EFTEC/BladeOneHtml)
-* [viewModel](docs/Bladeone-Template-Useage#view-model)
-* [viewComponent](docs/Bladeone-Template-Useage#component)
-* [nonce](docs/Bladeone-Template-Useage#nonce)
+* [viewModel](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#view-model)
+* [viewComponent](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#component)
+* [nonce](/module/BladeOne_Engine/docs/Bladeone-Template-Useage#nonce)
 
 ---
 
@@ -269,7 +269,7 @@ add_action( PinkCrab_BladeOne::SETUP_CONFIG, function( PinkCrab_BladeOne $engine
 
 ## Requires ##
 * [PinkCrab Perique Framework V2.1 and above.](https://github.com/Pink-Crab/Perqiue-Framework)
-* PHP8.0+
+* PHP8.2+
 
 ## License ##
 
@@ -281,6 +281,7 @@ http://www.opensource.org/licenses/mit-license.html
 * For support of all versions before Perique V2, please use the [BladeOne_Provider](https://github.com/Pink-Crab/Perique-BladeOne-Provider)
 
 ## Change Log ##
+* 2.1.2 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
 * 2.1.1 - Updated dev dependencies.
 * 2.1.0 - Updated to support Perique V2.1.x
 -- Please note version number jumped to match rest of Perique Framework --
@@ -290,5 +291,5 @@ http://www.opensource.org/licenses/mit-license.html
   * New Features
   * Auth and Permissions now hooked up and based on the current user.
   * Perique V2 Module structure.
-  * WP Nonce support. 
-
+  * WP Nonce support.
+{% endraw %}

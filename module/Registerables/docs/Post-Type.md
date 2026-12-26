@@ -3,6 +3,11 @@ description: >-
   Post_Type is an Abstract Class which can be extended within your codebase, to
   create fully customisable custom post types.
 ---
+---
+description: >-
+  Post_Type is an Abstract Class which can be extended within your codebase, to
+  create fully customisable custom post types.
+---
 
 # Post_Type
 
@@ -70,10 +75,10 @@ Should post type be included in the menu selections.
 
 ### $show_in_menu
 
-> @var bool\|null  
+> @var bool\|string\|null  
 > @default TRUE
 
-Should post type be included in the main wp-admin menu
+Should post type be included in the main wp-admin menu. Can be a boolean (true/false) or a string specifying a parent menu slug (e.g., 'tools.php') to show as a submenu item.
 
 ### $show_in_admin_bar
 
@@ -91,10 +96,10 @@ Should post type have the post list, create/edit/delete UI in wp-admin.
 
 ### $has_archive
 
-> @var bool\|null  
+> @var bool\|string\|null  
 > @default TRUE
 
-Should post type have an archive created on the frontend.
+Should post type have an archive created on the frontend. Can be a boolean (true/false) or a string to specify a custom archive slug.
 
 ### $hierarchical
 
@@ -134,11 +139,15 @@ This can be used to assign this post type to any public query vars. [See the cod
 ### $rewrite
 
 > @var bool\|array\|null  
-> @default \['slug' =&gt; $key/$slug, 'with_front' =&gt; true, 'feeds'=&gt;false, 'pages'=&gt;false\]
+> @default null
 
-This can be used to set the rewrite rules for the post type. If $rewrite is left as NULL, it will be resolved to the default of  \['slug' =&gt; $key/$slug, 'with_front' =&gt; true, 'feeds'=&gt;false, 'pages'=&gt;false\].  
-If you wish to have no permalinks, you can pass FALSE here, else define with your own array.  
-_Please note that we use the constructor to set default if left as null._
+This can be used to set the rewrite rules for the post type. Can be:
+- `false` - Disables rewrite rules (no permalinks)
+- `true` - Enables rewrite with default settings (converted to array with slug, with_front, feeds, pages)
+- `array` - Custom rewrite rules with keys: `slug`, `with_front`, `feeds`, `pages`, `ep_mask`
+- `null` - Defaults to `false` (no rewrite rules)
+
+If you wish to have no permalinks, you can pass `false` or leave as `null`. To use default rewrite rules, pass `true`. For custom rewrite rules, pass an array.
 
 ### $capability_type
 
@@ -280,9 +289,9 @@ use PinkCrab\Registerables\Meta_Box;
 
 class Public_Post_Type extends Post_Type {
     
-    public $key = 'public_post_type';
-    public $singular = 'Public Post';
-    public $plural   = 'Public Posts';
+    public string $key = 'public_post_type';
+    public string $singular = 'Public Post';
+    public string $plural   = 'Public Posts';
     
     // Register meta boxes
     public function meta_boxes(array $meta_boxes): array {
@@ -342,9 +351,9 @@ use PinkCrab\Registerables\Meta_Data;
 
 class Public_Post_Type extends Post_Type {
     
-    public $key = 'public_post_type';
-    public $singular = 'Public Post';
-    public $plural   = 'Public Posts';
+    public string $key = 'public_post_type';
+    public string $singular = 'Public Post';
+    public string $plural   = 'Public Posts';
     
     // Register meta_data
     public function meta_data(array $meta_data): void {
@@ -367,8 +376,8 @@ filter_labels() can be used to either alter the predefined value or adding in ne
 ```php
 class Orders_CPT extends Post_Type {
     ...
-    public $singular = 'Order';
-    public $plural   = 'Orders';
+    public string $singular = 'Order';
+    public string $plural   = 'Orders';
     ...
     
     // Show different labels based on settings.
@@ -396,7 +405,7 @@ filter_args() can be used to alter the post types properties at run time, based 
 class Secret_CPT extends Post_Type {
     ...
     // Assume its usually hidden.
-    public $public = false;
+    public ?bool $public = false;
     ...
     
 
@@ -428,8 +437,8 @@ use PinkCrab\Perique\Application\App_Config;
 
 class Public_Post_Type extends Post_Type {
     
-    public $singular = 'Public Post';
-    public $plural   = 'Public Posts';
+    public string $singular = 'Public Post';
+    public string $plural   = 'Public Posts';
     
     public function __construct(App_Config $config){
         $this->key = $config->post_types('public_post', 'slug');

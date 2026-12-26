@@ -2,7 +2,7 @@
 
 > **Related Pages**
 >
-> » [Schema](Schema.md)
+> » [Schema](/lib/Table%20Builder/Schema)
 
 ***
 

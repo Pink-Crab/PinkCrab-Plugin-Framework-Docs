@@ -44,9 +44,9 @@ class Post_Controller implements Hookable {
    }
 
    /**
-    * @param Loader $loader
+    * @param Hook_Loader $loader
     */
-   public function register( Loader $loader ): void {
+   public function register( Hook_Loader $loader ): void {
       $loader->filter( 'the_content', [ $this, 'render_content' ], 1, 20 );
    }
 
@@ -144,13 +144,13 @@ It is possible to print the compiled template to the screen or return this back 
 ```php
 $output = App::view()->render('test/view',[],View::RETURN_VIEW);
 // same as
-$output = App::view()->render('test/view',[],true);
+$output = App::view()->render('test/view',[],false);
 ```
 
 ```php
 App::view()->render('test/view',[],View::PRINT_VIEW);
 // same as
-App::view()->render('test/view',[],false);
+App::view()->render('test/view',[],true);
 ```
 
 ### Output Buffer
@@ -165,7 +165,7 @@ $output = View::print_buffer(function(){
 
 ## Sub Views
 
-It is possible to render a sub view within a template. This is useful when you have a lot of nested templates. The sub view is rendered using the same data as the parent view.
+It is possible to render a sub view within a template. This is useful when you have a lot of nested templates. Any data the sub view needs is passed when rendering it.
 
 ```php
 App::view()->render('test/view',[
@@ -196,7 +196,7 @@ View Model classes allow data and a template to be packaged into a single class,
 function get_colour_list_view() {
    return new View_Model(
       'test/colour-list',
-      'colours' => ['red','green','blue']
+      ['colours' => ['red','green','blue']]
    );
 }
 App::view()->render('test/view',[
@@ -264,7 +264,7 @@ To set an alias, you can use the `Hooks::COMPONENT_ALIASES` filter. This takes i
 > Add the alias to the `Hooks::COMPONENT_ALIASES` filter.
 ```php
 add_filter( Hooks::COMPONENT_ALIASES, function( array $aliases ): array {
-   $aliases[Acme\Component\Contact:class] = '/full/path/to/component/contact.php';
+   $aliases[Acme\Component\Contact::class] = '/full/path/to/component/contact.php';
    return $aliases;
 });
 ```
@@ -285,13 +285,13 @@ class Contact extends Component {
 ```php
 App::view()->render('test/view',[
    'number'  => 5, 
-   'contact' => new Contact('John Doe','jd@me.com','123 Fake Street');
+   'contact' => new Contact('John Doe','jd@me.com','123 Fake Street')
 ]);
 ```
 
 ### Annotation
 
-When using an annotation, the template path is defined in the docblock of the class. The annotation is `@view` and the value is the path to the template. This is relative to the `component` path, which is usually `{view_path}/components`, but can be changed using the using a DI Container rule.
+When using an annotation, the template path is defined in the docblock of the class. The annotation is `@view` and the value is the path to the template. This is relative to the `component` path, which is usually `{view_path}/components`, but can be changed using a DI Container rule.
 
 > Define the component class.
 ```php
@@ -333,7 +333,7 @@ class Contact extends Component {
 
 ### Class Name
 
-If the path can be obtained from the other methods, the class name will be used to define the template path. The class name is converted to kebab case and the `.php` extension is added. This is relative to the `component` path, which is usually `{view_path}/components`, but can be changed using the using a DI Container rule.
+If the path can not be obtained from the other methods, the class name will be used to define the template path. The class name is converted to kebab case and the `.php` extension is added. This is relative to the `component` path, which is usually `{view_path}/components`, but can be changed using a DI Container rule.
 
 **Examples**
 
@@ -370,7 +370,7 @@ App::view()->render('test/view',[
 ```php
 // file: views/test/view.php
 <div id="<?php echo $number; ?>">
-   $this->component( $contact );
+   <?php $this->component( $contact ); ?>
 </div>
 ```
 
@@ -407,13 +407,13 @@ Returns the underlying `Renderable` implementation.
 
 Returns the base path of the view files.
 
-### static function print_buffer( callable $to_buffer ): string`
+### `static function print_buffer( callable $to_buffer ): string`
 
-Prints the output of a function to a buffer and returns the output.
+Captures anything printed by a function and returns it as a string.
 
 ## Custom Render Engines
 
-We offer a [BladeOne](../../module/BladeOne_Engine/index.md) implementation which should give a good example of how to not only create a custom Render Engine but also how to create workable configurations with Perique and its workflow. [BladeOne Engine Github](https://github.com/Pink-Crab/BladeOne_Engine)
+We offer a [BladeOne](/module/BladeOne_Engine/) implementation which should give a good example of how to not only create a custom Render Engine but also how to create workable configurations with Perique and its workflow. [BladeOne Engine Github](https://github.com/Pink-Crab/BladeOne_Engine)
 
 ### Creating a Render Engine
 

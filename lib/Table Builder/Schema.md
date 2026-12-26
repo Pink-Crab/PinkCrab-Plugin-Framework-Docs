@@ -2,11 +2,11 @@
 
 > **Related Pages**
 >
-> » [Column](Column.md)
+> » [Column](/lib/Table%20Builder/Column)
 > 
-> » [Index](Index.md)
+> » [Index](/lib/Table%20Builder/Table_Index)
 > 
-> » [Foreign_Key](Foreign_Key.md)
+> » [Foreign_Key](/lib/Table%20Builder/Foreign_Key)
 
 ***
 
@@ -242,4 +242,3 @@ $schema = new Schema('table', function(Schema $schema): void{
 
 $schema->get_foreign_keys(); // [Foreign_Key{column: user..}]
 ```
-

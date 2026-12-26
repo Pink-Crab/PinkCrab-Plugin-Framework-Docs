@@ -32,7 +32,7 @@ $this->assertInstanceOf(Meta_Box_Entity::class, $box);
 $this->assertEquals('My Title', $box->title);
 ```
 
-**[Read More](docs/Meta_Box_Inspector.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/Meta_Box_Inspector)**
 
 ## Menu Page Inspector
 
@@ -44,7 +44,7 @@ $this->assertInstanceOf(Menu_Page_Entity::class, $page);
 $this->assertEquals('My Settings', $page->menu_title);
 ```
 
-**[Read More](docs/Menu_Page_Inspector.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/Menu_Page_Inspector)**
 
 ## Meta Data Inspector
 
@@ -56,7 +56,7 @@ $this->assertInstanceOf(Meta_Data_Entity::class, $post_meta);
 $this->assertEquals('This is my meta field', $post_meta->description);
 ```
 
-**[Read More](docs/Meta_Data_Inspector.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/Meta_Data_Inspector)**
 
 ## WP Dependencies
 
@@ -69,7 +69,7 @@ WP_Dependencies::install_remote_plugin_from_zip(
 WP_Dependencies::activate_plugin('woocommerce/woocommerce.php');
 ```
 
-**[Read More](docs/WP_Dependencies.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/WP_Dependencies)**
 
 ## Object (Reflection wrappers)
 
@@ -85,7 +85,7 @@ Objects::set_property($instnace, 'property', 'new value');
 Objects::invoke_method($instance, 'method', ['the', 'args']);
 ```
 
-**[Read More](docs/Objects.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/Objects)**
 
 ## Utils 
 
@@ -105,13 +105,13 @@ $result = Utils::iterable_map_with(
 var_dump($result); // ['key1 -|- value1', 'key2 -|- value2']
 
 ```
-**[Read More](docs/Utils.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/Utils)**
 
 ## Output
 
 There are a number of methods that can be used to capture output from a function or method. This is useful for testing output from a function or method.
 
-**[Read More](docs/Output.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/Output)**
 
 ## Logable WPDB
 
@@ -144,13 +144,13 @@ var_dump($log);
  * ]
  */
 ```
-**[Read More](docs/Utils.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/Utils)**
 
 ## WP Unit TestCase Helper Traits
 
 These traits are designed to be used with the WP Unit TestCase. They provide a number of helper functions to make testing easier.
 
-**[Read More](docs/WP_Unit_TestCase_Helper_Traits.md)**
+**[Read More](/lib/WPUnit_Helpers/docs/WP_Unit_TestCase_Helper_Traits)**
 
 ## Change log
 * 1.1.1 - Updates dependencies, added in missing docs, missing tests and renamed the `array_map_with` to `iterable_map_with` to better reflect the use case.

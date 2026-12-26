@@ -5,7 +5,7 @@ title: Modules
 
 # Modules
 
-It is possible to add additional functionality to your application. Modules have access to the internal boot process of the application, this allows modules to chnage and enhance the internal operations of the application.
+It is possible to add additional functionality to your application. Modules have access to the internal boot process of the application, this allows modules to change and enhance the internal operations of the application.
 
 In addition to having access to the App, Modules can also add additional Registration Middleware. This allows you to add additional functionality to the registration process.
 
@@ -17,22 +17,23 @@ The most basic modules just need to be included with the application before it i
 // Using App Factory
 (new App_Factory(__DIR__))
    ->default_setup()
-   ->module('Some/Project/Module')
+   ->module('Some\Project\Module')
    ->boot();
 
 // Directly to App
-$app = new App();
-$app->push_module('Some/Project/Module');
-$app->boot();
+$factory = (new App_Factory(__DIR__))->default_setup();
+$factory->app()->module('Some\Project\Module');
+$factory->boot();
 ```
 
 *With config*
 
-Some modules allow for additional configuration. This can be done uby passing a callback to the second argument of the `module` method.
+Some modules allow for additional configuration. This can be done by passing a callback to the second argument of the `module` method.
 
 ```php
 (new App_Factory(__DIR__))
-   ->module('Some/Project/Module', function(Some_Project_Module $module){
+   ->default_setup()
+   ->module('Some\Project\Module', function(Some_Project_Module $module){
       $module->some_setting(42);
       return $module;
    })
@@ -43,7 +44,8 @@ Some modules allow for additional configuration. This can be done uby passing a 
 
 ```php
 (new App_Factory(__DIR__))
-   ->module('Some/Project/Module', function(Some_Project_Module $module, $middleware){
+   ->default_setup()
+   ->module('Some\Project\Module', function(Some_Project_Module $module, $middleware){
       $module->some_setting(42);
       $middleware->config('Apple');
       return $module;
@@ -60,12 +62,15 @@ Usually if a module contains middleware it will need no additional setup, just a
 
 ```php
 // If this is a modules middleware, it will have every class in the registration list passed to it.
-class Foo_Middleware{
-   public function process($class){
+class Foo_Middleware implements Registration_Middleware {
+   public function process( object $class ): object {
       if($class instanceof SomeClassInterface){
          $class->some_method();
       }
+      return $class;
    }
+   public function setup(): void {}
+   public function tear_down(): void {}
 }
 
 $registration_list = [ 
@@ -86,13 +91,13 @@ Required fields.
 
 ### get_middleware
 
-> @return class-string\<Middleware_Registration\>\|null
+> @return class-string\<Registration_Middleware\>\|null
 
 ```php
 public function get_middleware(): ?string;
 ```
 
-Returning `NULL` will denote that there is no middleware for this module. If you return a class name, this class must implement the `PinkCrab\Perique\Interfaces\Middleware_Registration` interface and will be constructed via the DI Container. So can have dependencies injected.
+Returning `NULL` will denote that there is no middleware for this module. If you return a class name, this class must implement the `PinkCrab\Perique\Interfaces\Registration_Middleware` interface and will be constructed via the DI Container. So can have dependencies injected.
 
 ### pre_boot
 
@@ -107,7 +112,7 @@ public function pre_boot( App_Config $config, Hook_Loader $loader, DI_Container 
 
 This method is called before the application is booted on the `init` hook. This is the first point where you can add additional functionality to the application. This is called after all `Registration` middleware has been created and added to the app.
 
-### pre_registration
+### pre_register
 
 > @param App_Config    $config    Access to the App_Config object.  
 > @param Hook_Loader   $loader    Access to the Hook_Loader object for adding hook calls.   
@@ -115,12 +120,12 @@ This method is called before the application is booted on the `init` hook. This 
 > @return void  
 
 ```php
-public function pre_registration( App_Config $config, Hook_Loader $loader, DI_Container $container ): void;
+public function pre_register( App_Config $config, Hook_Loader $loader, DI_Container $container ): void;
 ```
 
 This method is called before the registration process is run, so no classes have been registered yet. This is called after all `Registration` middleware has been created and added to the app.
 
-### post_registration
+### post_register
 
 > @param App_Config    $config    Access to the App_Config object.  
 > @param Hook_Loader   $loader    Access to the Hook_Loader object for adding hook calls.   
@@ -128,18 +133,18 @@ This method is called before the registration process is run, so no classes have
 > @return void  
 
 ```php
-public function post_registration( App_Config $config, Hook_Loader $loader, DI_Container $container ): void;
+public function post_register( App_Config $config, Hook_Loader $loader, DI_Container $container ): void;
 ```
 
 This is called after the registration process has been run, so all classes have been registered. But before the `Hook_Loader` has been run. This is called after all `Registration` middleware has been created and added to the app.
 
 ## Creating a custom Registration Middleware
 
-If you wish to create your own middleware, that can be used in any application, you will need at least a main middleware file, this must implement the `PinkCrab\Perique\Interfaces\Middleware_Registration` interface.
+If you wish to create your own middleware, that can be used in any application, you will need at least a main middleware file, this must implement the `PinkCrab\Perique\Interfaces\Registration_Middleware` interface.
 
-As all instance of `Middleware_Registration` are constructed via the `DI_Container`, you can have dependencies injected into your middleware. 
+As all instance of `Registration_Middleware` are constructed via the `DI_Container`, you can have dependencies injected into your middleware. 
 
-> You are able to use the `Inject_Hook_Loader`, `Inject_DI_Container` and `Inject_App_Config` interfaces with there matching `Inject_Hook_Loader_Aware` and `Inject_DI_Container_Aware` traits to inject the `Hook_Loader`, `DI_Container` and `App_Config` objects into your middleware at runtime.
+> You are able to use the `Inject_Hook_Loader`, `Inject_DI_Container` and `Inject_App_Config` interfaces with their matching `Inject_Hook_Loader_Aware`, `Inject_DI_Container_Aware` and `Inject_App_Config_Aware` traits to inject the `Hook_Loader`, `DI_Container` and `App_Config` objects into your middleware at runtime.
 
 Required fields.
 
@@ -195,11 +200,11 @@ class Foo_Module implements Module {
      );
    }
 
-   public function pre_registration( App_Config $config, Hook_Loader $loader, DI_Container $container ): void {
+   public function pre_register( App_Config $config, Hook_Loader $loader, DI_Container $container ): void {
      // noop
    }
 
-   public function post_registration( App_Config $config, Hook_Loader $loader, DI_Container $container ): void {
+   public function post_register( App_Config $config, Hook_Loader $loader, DI_Container $container ): void {
      $loader->action('some_hook', [$container->create(SomeClass::class), 'finalise']);
    }
 }
@@ -207,7 +212,7 @@ class Foo_Module implements Module {
 
 ```php
 <?php
-class Foo_Middleware implements Middleware_Registration, Inject_DI_Container {
+class Foo_Middleware implements Registration_Middleware, Inject_DI_Container {
    use Inject_DI_Container_Aware;
 
    private SomeClass $some_class;

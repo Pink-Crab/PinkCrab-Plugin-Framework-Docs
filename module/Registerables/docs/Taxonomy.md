@@ -3,6 +3,11 @@ description: >-
   Taxonomy is an Abstract Class which can be extended within your codebase, to
   create custom taxonomies, easily and cleanly.
 ---
+---
+description: >-
+  Taxonomy is an Abstract Class which can be extended within your codebase, to
+  create custom taxonomies, easily and cleanly.
+---
 
 # Taxonomy
 
@@ -130,10 +135,16 @@ Whether the taxonomy is publicly queryable.
 Define a custom query var, if false with use $this->slug
 
 ### $rewrite
-> @var array<string, mixed>|bool
+> @var array<string, mixed>|bool|null
 > @default true
 
-Rewrite the permalinks structure. If set to true will use the default of the slug.
+Rewrite the permalinks structure. Can be:
+- `true` - Uses the taxonomy slug as the default (WordPress default behavior)
+- `false` - Disables rewrite rules (no permalinks)
+- `array` - Custom rewrite rules with keys: `slug`, `with_front`, `hierarchical`, `ep_mask`
+- `null` or invalid value - Defaults to `true` (uses taxonomy slug)
+
+If set to `true` (the default), WordPress will use the taxonomy slug. To prevent rewrite, set to `false`. For custom rewrite rules, pass an array.
 
 ### $update_count_callback
 > @var string|bool
@@ -183,8 +194,8 @@ use PinkCrab\Registerables\Meta_Data;
 class Order_Type extends Taxonomy {
     
     public $singular = 'Order';
-    public $plural   = 'Orders';
-    public $slug     = 'acme_order';
+    public string $plural   = 'Orders';
+    public string $slug     = 'acme_order';
     
     // Register meta_data
     public function meta_data(array $meta_data): void {
@@ -207,8 +218,8 @@ filter_labels() can be used to either alter the predefined value or adding in ne
 ```php
 class Order_Type extends Taxonomy {
     ...
-    public $singular = 'Order';
-    public $plural   = 'Orders';
+    public string $singular = 'Order';
+    public string $plural   = 'Orders';
     ...
     
     // Show different labels based on settings.
@@ -236,7 +247,7 @@ filter_args() can be used to alter the taxonomy properties at run time, based on
 class Secret_Tax extends Taxonomy {
     ...
     // Assume its usually hidden.
-    public $public = false;
+    public bool $public = false;
     ...
     
 
@@ -268,8 +279,8 @@ use PinkCrab\Perique\Application\App_Config;
 
 class Secret_Tax extends Taxonomy {
     
-    public $singular = 'Public Post';
-    public $plural   = 'Public Posts';
+    public string $singular = 'Public Post';
+    public string $plural   = 'Public Posts';
     
     public function __construct(App_Config $config){
         $this->slug = $config->additional('secret_tax_slug');
@@ -327,4 +338,3 @@ The following labels are automatically defined, but can be changed using [`filte
 | parent_item_colon | Parent **{singular name}**: |
 | parent_item      | Parent **{singular name}** |
 | filter_by_item    | Filter by **{singular name}** |
-

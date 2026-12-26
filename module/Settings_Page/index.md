@@ -2,15 +2,15 @@
 
 Build admin settings pages for the Perique Framework with a fluent PHP API. Define fields, layouts, themes and validation in pure PHP; the library handles persistence, sanitisation and rendering via Form Components.
 
-<img src="docs/perique-settings-page.png" alt="Perique Settings Page" />
+<img src="https://raw.githubusercontent.com/Pink-Crab/Perique-Settings-Page/master/docs/perique-settings-page.png" alt="Perique Settings Page" />
 
 [![Latest Stable Version](https://poser.pugx.org/pinkcrab/perique-settings-page/v)](https://packagist.org/packages/pinkcrab/perique-settings-page) [![Total Downloads](https://poser.pugx.org/pinkcrab/perique-settings-page/downloads)](https://packagist.org/packages/pinkcrab/perique-settings-page) [![Latest Unstable Version](https://poser.pugx.org/pinkcrab/perique-settings-page/v/unstable)](https://packagist.org/packages/pinkcrab/perique-settings-page) [![License](https://poser.pugx.org/pinkcrab/perique-settings-page/license)](https://packagist.org/packages/pinkcrab/perique-settings-page) [![PHP Version Require](https://poser.pugx.org/pinkcrab/perique-settings-page/require/php)](https://packagist.org/packages/pinkcrab/perique-settings-page)
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Perique-Settings-Page?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Perique-Settings-Page)
-[![WordPress 6.6 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_6.yaml)
-[![WordPress 6.7 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_7.yaml)
-[![WordPress 6.8 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_8.yaml)
-[![WordPress 6.9 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_9.yaml)
+[![WordPress 6.9 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_6_9.yaml)
+[![WordPress 7.0 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_0.yaml)
+[![WordPress 7.1 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_1.yaml)
+[![WordPress 7.2 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_2.yaml)
 [![E2E Tests (Playwright)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/E2E.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/E2E.yaml)
 [![codecov](https://codecov.io/gh/Pink-Crab/Perique-Settings-Page/graph/badge.svg?token=PLACEHOLDER_CODECOV_TOKEN)](https://codecov.io/gh/Pink-Crab/Perique-Settings-Page)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Settings-Page/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Settings-Page/?branch=master)
@@ -44,7 +44,7 @@ use PinkCrab\Perique_Settings_Page\Registration\Settings_Page_Module;
 ### Depends on
 
 * [PinkCrab Perique Framework](https://github.com/Pink-Crab/Perique-Framework) `2.1.*`
-* [PinkCrab Perique Admin Menu](https://github.com/Pink-Crab/Perique-Admin-Menu) `2.1.*`
+* [PinkCrab Perique Admin Menu](https://github.com/Pink-Crab/Perique_Admin_Menu) `2.1.*`
 * [PinkCrab Form Components](https://github.com/Pink-Crab/Perique-Form-Components) `2.1.*`
 
 ****
@@ -314,7 +314,7 @@ class My_Settings_Page extends Settings_Page {
 | `Settings_Page::STYLE_MINIMAL` | `assets/themes/minimal.css` |
 | `Settings_Page::STYLE_NONE` | No theme (structural CSS only). |
 
-See [docs/themes.md](docs/themes) for the full visual guide.
+See [docs/themes.md](/module/Settings_Page/docs/themes) for the full visual guide.
 
 ### Methods
 
@@ -401,7 +401,7 @@ class My_Settings_Page extends Settings_Page {
 }
 ```
 
-See [docs/settings-facade-pattern.md](docs/settings-facade-pattern) for the rationale behind the split between `Abstract_Settings` (data) and `Settings_Page` (rendering).
+See [docs/settings-facade-pattern.md](/module/Settings_Page/docs/settings-facade-pattern) for the rationale behind the split between `Abstract_Settings` (data) and `Settings_Page` (rendering).
 
 ****
 
@@ -480,7 +480,7 @@ Notice::success( 'Connection verified.' );
 
 ## Field Types
 
-19 fields, all extending `Field`. See [docs/fields.md](docs/fields) for the full method reference.
+19 fields, all extending `Field`. See [docs/fields.md](/module/Settings_Page/docs/fields) for the full method reference.
 
 | Field | Class | Summary |
 |---|---|---|
@@ -519,7 +519,7 @@ Six bundled themes, each a single CSS file layered over `core.css`.
 | WP Admin | `STYLE_WP_ADMIN` | Native WordPress admin look. |
 | Minimal | `STYLE_MINIMAL` | Bare-bones, maximum density. |
 
-Custom themes can be loaded via absolute path or URL. See [docs/themes.md](docs/themes) for screenshots and details.
+Custom themes can be loaded via absolute path or URL. See [docs/themes.md](/module/Settings_Page/docs/themes) for screenshots and details.
 
 ****
 
@@ -568,6 +568,7 @@ If a settings class needs a repository with required constructor args (e.g. `WP_
 
 ## Change Log
 
+* **2.1.2** - `File_Helper::get_file_url()` now resolves paths under `WPMU_PLUGIN_DIR`, `WP_PLUGIN_DIR` and `WP_CONTENT_DIR` before `ABSPATH`, so `core.css`, `settings-page.js` and the theme stylesheets load when `wp-content` sits outside the WordPress core folder. Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
 * **2.1.1** — Default DI binding for `Setting_Repository` → `WP_Options_Settings_Repository` in `Settings_Page_Module::pre_boot()` (per-class `substitutions` remain the override path). Subscribes to `pinkcrab/perique-admin-menu` 2.1.1's `Hooks::GROUPS_PROCESSED` action so a `Settings_Page` declared only inside an `Abstract_Group`'s `$pages` is auto-wired with `set_settings()` and no longer renders the "Settings not initialised" fallback. Suppresses the WP 6.8 `wp_is_block_theme` notice in the test harness so integration boots stop crashing.
 * 2.1.0 — Full rewrite for Perique Framework 2.1. Rendering moved to [Form Components](https://github.com/Pink-Crab/Perique-Form-Components). New layout helpers (Section, Row, Grid, Stack, Divider, Notice). Six bundled themes. Pickers backed by a REST endpoint. Repeater with add / remove / drag-reorder. Full jQuery removal — everything runs on vanilla JS. 648+ unit and integration tests (100% coverage), 70+ Playwright end-to-end tests. Drops support for Perique Framework `< 2.1`.
 * 0.1.0 — Initial recreation of the legacy settings page module on top of `WP_Settings_API`.

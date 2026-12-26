@@ -25,7 +25,7 @@ description: >-
 ## Installation
 
 ```shell
-$ composer require pink-crab/collection
+$ composer require pinkcrab/collection
 ```
 ***
 

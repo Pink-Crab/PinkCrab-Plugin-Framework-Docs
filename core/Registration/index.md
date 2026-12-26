@@ -21,15 +21,15 @@ The order in which Perique is initialised is as follows:
 2. Add Modules
 3. Add Classes to the Registration Class list
 4. Boot Application
-5. *init hook call*
-6. Modules and accompanying Registration Middleware are created
+5. Modules and accompanying Registration Middleware are created
+6. *init hook call*
 7. All classes are created and then passed through the Registration Middlewares
 
-> As all modules and the classes are created after the the application has booted and `init` has been fired, this allows 3rd party plugins to add additional functionality to the registration process.
+> As the classes are not created until `init` has been fired, 3rd party plugins can add additional functionality to the registration process. Modules are created when the application boots, so any hooks used to add them must be in place before then.
 
 ## Registration Class List
 
-When the App is initialised, all classes which are listed in the Registration Array (found in `config/registration.php`) are created using the [DI Container](../DI/index) (allowing for the injection of dependencies) and passed through each defined Registaion Middlewares. This allows your Application to interact with the many WP API's.
+When the App is initialised, all classes which are listed in the Registration Array (found in `config/registration.php`) are created using the [DI Container](../DI/index) (allowing for the injection of dependencies) and passed through each defined Registration Middlewares. This allows your Application to interact with the many WP API's.
 
 ```php 
 // file config/registration.php
@@ -74,10 +74,10 @@ This hook allows for the addition of additional classes to the registration list
 
 ```php
 // file: acme-plugin.php
-add_filer( Hooks::APP_INIT_REGISTRATION_CLASS_LIST, function( array $classes ): array {
+add_filter( Hooks::APP_INIT_REGISTRATION_CLASS_LIST, function( array $classes ): array {
    $classes[] = Acme_Class::class;
    return $classes;
 });
 ```
 
-The registration process is the main entry point for the entire plugin. A list of classes are instaniated and then passed through multiple **Regisration Middlewares**. These combined with the Loader allow for subscription of actions and filters with WordPress. 
+The registration process is the main entry point for the entire plugin. A list of classes are instantiated and then passed through multiple **Registration Middlewares**. These combined with the Loader allow for subscription of actions and filters with WordPress. 

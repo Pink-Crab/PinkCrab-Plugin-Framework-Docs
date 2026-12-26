@@ -20,7 +20,7 @@ $migrations = PinkCrab\DB_Migration\Factory::manager_with_db_delta('acme_migrati
 $log = PinkCrab\DB_Migration\Factory::migration_log('acme_migrations');
 ```
 
-> See [Log Manager](log-manager) for details about `$migration_log_key`
+> See [Log Manager](/lib/WPDB_Migrations/log-manager) for details about `$migration_log_key`
 
 ***
 
@@ -124,6 +124,6 @@ $migrations->seed_tables('bar_table', 'foo_table'); // Would drop no tables.
 > ## migration_log( ): Migration_Log_Manager   
 > `@return PinkCrab\DB_Migration\Log\Migration_Log_Manager` 
 
-Returns access to the [Log Manager](log-manager).
+Returns access to the [Log Manager](/lib/WPDB_Migrations/log-manager).
 
-> An alias `migation_log()` (without the `r`) also exists for backward compatibility. It is a typo and will be removed in a future release — use `migration_log()` in new code.
+> A typo'd alias `migation_log()` (without the `r`) also exists for backward compatibility and is **deprecated** — use `migration_log()` in new code.

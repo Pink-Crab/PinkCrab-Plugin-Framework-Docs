@@ -17,8 +17,9 @@ description: A few examples of table definition and creation.
 ### Simple Table
 
 ``` php
-use PinkCrab\Modules\Table_Builder\Table_Schema;
-use PinkCrab\Modules\Table_Builder\Builders\DB_Delta;
+use PinkCrab\Table_Builder\Schema;
+use PinkCrab\Table_Builder\Builder;
+use PinkCrab\Table_Builder\Engines\WPDB_DB_Delta\DB_Delta_Engine;
 
 // Define the table (Indvidual method calls)
 $schema = new Schema( 'simple_table' );
@@ -38,44 +39,46 @@ $engine  = new DB_Delta_Engine($wpdb);
 $builder = new Builder($engine);
 
 // Build table.
-$builder->create_table($table);
+$builder->create_table($schema);
 ```
 
-![](../../.gitbook/assets/simple_table_strucuture.png)
+![](/assets/simple_table_strucuture.png)
 
 ### Simple Table with Unique Indexes
 
-Using the TableIndex class, you can define if a column is unique, full\_text and even using hashing if enabled with mysql.
+Using `index()`, you can define if a column is unique, full\_text and even using hashing if enabled with mysql.
 
 All users are unique, without any duplicated emails or user ids. The 2 are set as named, indexes
 
 ``` php
-use PinkCrab\Modules\Table_Builder\Table_Index;
-use PinkCrab\Modules\Table_Builder\Table_Schema;
-use PinkCrab\Modules\Table_Builder\Builders\DB_Delta;
+use PinkCrab\Table_Builder\Schema;
+use PinkCrab\Table_Builder\Builder;
+use PinkCrab\Table_Builder\Engines\WPDB_DB_Delta\DB_Delta_Engine;
 
 // Define the table (Chained)
-$parent_table = new Schema('unique_users', function(Schema $schema){		
+$schema = new Schema('unique_users', function(Schema $schema){		
 	$schema->column( 'id' )->unsigned_int(10)->auto_increment();			
 	$schema->column( 'user_id' )->varchar( 16 );	
 	$schema->column( 'user_email' )->varchar( 256 );			
 	$schema->column( 'created_on' )->datetime( 'CURRENT_TIMESTAMP');
 	$schema->column( 'last_updated' )->datetime('CURRENT_TIMESTAMP');
 	
+	$schema->index('id')->primary();
 	$schema->index('user_id')->unique();
 	$schema->index('user_email')->unique();
 });	
 // Construct builder.
 global $wpdb;
-$builder = new DB_Delta($wpdb); 
+$engine  = new DB_Delta_Engine($wpdb);
+$builder = new Builder($engine);
 
 // Build table.
-$table->create_table($builder);
+$builder->create_table($schema);
 ```
 
-![](../../.gitbook/assets/table_with_indexes_structure.png)
+![](/assets/table_with_indexes_structure.png)
 
-![](../../.gitbook/assets/table_with_indexes_indexes%20%281%29.png)
+![](/assets/table_with_indexes_indexes%20%281%29.png)
 
 ### Parent with Children References.
 
@@ -101,7 +104,6 @@ $child_table = new Schema('child_table', function(Schema $schema){
 	$schema->foreign_key('parent', 'parent')
         ->reference('parent_table', 'id')
 		->on_delete( 'CASCADE' );
-	);
 });
 			
 // Construct builder.

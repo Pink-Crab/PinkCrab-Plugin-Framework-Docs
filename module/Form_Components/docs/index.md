@@ -59,67 +59,67 @@ $this->component( Make::text( 'username', fn( $f ) => $f
 
 | Field | Description |
 |-------|-------------|
-| [Text](fields/text) | Standard text input |
-| [Email](fields/email) | Email with browser validation |
-| [Password](fields/password) | Masked password input |
-| [Search](fields/search) | Search input |
-| [Tel](fields/tel) | Telephone number |
-| [URL](fields/url) | URL with browser validation |
+| [Text](/module/Form_Components/docs/fields/text) | Standard text input |
+| [Email](/module/Form_Components/docs/fields/email) | Email with browser validation |
+| [Password](/module/Form_Components/docs/fields/password) | Masked password input |
+| [Search](/module/Form_Components/docs/fields/search) | Search input |
+| [Tel](/module/Form_Components/docs/fields/tel) | Telephone number |
+| [URL](/module/Form_Components/docs/fields/url) | URL with browser validation |
 
 ### Numeric Inputs
 
 | Field | Description |
 |-------|-------------|
-| [Number](fields/number) | Numeric input with spinners |
-| [Range](fields/range) | Slider control |
+| [Number](/module/Form_Components/docs/fields/number) | Numeric input with spinners |
+| [Range](/module/Form_Components/docs/fields/range) | Slider control |
 
 ### Date & Time Inputs
 
 | Field | Description |
 |-------|-------------|
-| [Date](fields/date) | Date picker |
-| [Time](fields/time) | Time picker |
-| [Datetime](fields/datetime) | Combined date and time |
-| [Month](fields/month) | Month and year picker |
-| [Week](fields/week) | Week picker |
+| [Date](/module/Form_Components/docs/fields/date) | Date picker |
+| [Time](/module/Form_Components/docs/fields/time) | Time picker |
+| [Datetime](/module/Form_Components/docs/fields/datetime) | Combined date and time |
+| [Month](/module/Form_Components/docs/fields/month) | Month and year picker |
+| [Week](/module/Form_Components/docs/fields/week) | Week picker |
 
 ### Special Inputs
 
 | Field | Description |
 |-------|-------------|
-| [Color](fields/color) | Colour picker |
-| [File](fields/file) | File upload |
-| [Hidden](fields/hidden) | Hidden value field |
-| [Checkbox](fields/checkbox) | Single checkbox |
-| [Radio](fields/radio) | Single radio button |
+| [Color](/module/Form_Components/docs/fields/color) | Colour picker |
+| [File](/module/Form_Components/docs/fields/file) | File upload |
+| [Hidden](/module/Form_Components/docs/fields/hidden) | Hidden value field |
+| [Checkbox](/module/Form_Components/docs/fields/checkbox) | Single checkbox |
+| [Radio](/module/Form_Components/docs/fields/radio) | Single radio button |
 
 ### Selection Groups
 
 | Field | Description |
 |-------|-------------|
-| [Select](fields/select) | Dropdown / multi-select |
-| [Checkbox Group](fields/checkbox-group) | Multiple checkboxes |
-| [Radio Group](fields/radio-group) | Multiple radio buttons |
+| [Select](/module/Form_Components/docs/fields/select) | Dropdown / multi-select |
+| [Checkbox Group](/module/Form_Components/docs/fields/checkbox-group) | Multiple checkboxes |
+| [Radio Group](/module/Form_Components/docs/fields/radio-group) | Multiple radio buttons |
 
 ### Other Elements
 
 | Element | Description |
 |---------|-------------|
-| [Textarea](fields/textarea) | Multi-line text |
-| [Button](fields/button) | Button element |
+| [Textarea](/module/Form_Components/docs/fields/textarea) | Multi-line text |
+| [Button](/module/Form_Components/docs/fields/button) | Button element |
 
 ### Structural Elements
 
 | Element | Description |
 |---------|-------------|
-| [Form](fields/form) | Form wrapper with method, action, nonce |
-| [Fieldset](fields/fieldset) | Fieldset with optional legend |
+| [Form](/module/Form_Components/docs/fields/form) | Form wrapper with method, action, nonce |
+| [Fieldset](/module/Form_Components/docs/fields/fieldset) | Fieldset with optional legend |
 
 ---
 
 ## Architecture
 
-- [Make Utility](make) - Factory helper for one-line field creation
-- [Style System](style) - Customising CSS classes
-- [Sanitization](sanitize) - Built-in sanitizers
-- [Components](components) - How elements become renderable components
+- [Make Utility](https://github.com/Pink-Crab/Perique-Form-Components/blob/master/src/Util/Make.php) - Factory helper for one-line field creation
+- [Style System](https://github.com/Pink-Crab/Perique-Form-Components/blob/master/src/Style/Style.php) - Customising CSS classes
+- [Sanitization](https://github.com/Pink-Crab/Perique-Form-Components/blob/master/src/Util/Sanitize.php) - Built-in sanitizers
+- [Components](https://github.com/Pink-Crab/Perique-Form-Components/blob/master/src/Component/Component_Factory.php) - How elements become renderable components

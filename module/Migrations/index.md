@@ -1,20 +1,19 @@
-![logo](./Perique%20Migrations%20Card.jpg "PinkCrab Ajax Module")
+![logo](./Perique%20Migrations%20Card.jpg "PinkCrab Perique Migrations")
 
 
 # Perique - Migrations
 
 A wrapper around various PinkCrab libraries which make it easier to run DB migrations from a plugin created using the Perique Framework.
 
-[![Latest Stable Version](http://poser.pugx.org/pinkcrab/perique-migration/v)](https://packagist.org/packages/pinkcrab/perique-migration) [![Total Downloads](http://poser.pugx.org/pinkcrab/perique-migration/downloads)](https://packagist.org/packages/pinkcrab/perique-migration) [![Latest Unstable Version](http://poser.pugx.org/pinkcrab/perique-migration/v/unstable)](https://packagist.org/packages/pinkcrab/perique-migration) [![License](http://poser.pugx.org/pinkcrab/perique-migration/license)](https://packagist.org/packages/pinkcrab/perique-migration) [![PHP Version Require](http://poser.pugx.org/pinkcrab/perique-migration/require/php)](https://packagist.org/packages/pinkcrab/perique-migration)
+[![Latest Stable Version](https://poser.pugx.org/pinkcrab/perique-migration/v)](https://packagist.org/packages/pinkcrab/perique-migration) [![Total Downloads](https://poser.pugx.org/pinkcrab/perique-migration/downloads)](https://packagist.org/packages/pinkcrab/perique-migration) [![Latest Unstable Version](https://poser.pugx.org/pinkcrab/perique-migration/v/unstable)](https://packagist.org/packages/pinkcrab/perique-migration) [![License](https://poser.pugx.org/pinkcrab/perique-migration/license)](https://packagist.org/packages/pinkcrab/perique-migration) [![PHP Version Require](https://poser.pugx.org/pinkcrab/perique-migration/require/php)](https://packagist.org/packages/pinkcrab/perique-migration)
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Perique_Migrations?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Perique_Migrations)
-[![WordPress 5.9 Test Suite [PHP7.4-8.1]](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_5_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_5_9.yaml)
-[![WordPress 6.0 Test Suite [PHP7.4-8.1]](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_6_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_6_0.yaml)
-[![WordPress 6.1 Test Suite [PHP7.4-8.2]](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_6_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_6_1.yaml)
-[![WordPress 6.2 Test Suite [PHP7.4-8.2]](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_6_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_6_2.yaml)
-[![codecov](https://codecov.io/gh/Pink-Crab/Perique-Route/branch/master/graph/badge.svg?token=4yEceIaSFP)](https://codecov.io/gh/Pink-Crab/Perique-Route)
+[![WordPress 6.9 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_6_9.yaml)
+[![WordPress 7.0 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_7_0.yaml)
+[![WordPress 7.1 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_7_1.yaml)
+[![WordPress 7.2 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique_Migrations/actions/workflows/WP_7_2.yaml)
+[![codecov](https://codecov.io/gh/Pink-Crab/Perique_Migrations/graph/badge.svg?token=qX54fl03dY)](https://codecov.io/gh/Pink-Crab/Perique_Migrations)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique_Migrations/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique_Migrations/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/5e99ca90e359a64809ec/maintainability)](https://codeclimate.com/github/Pink-Crab/Perique_Migrations/maintainability)
 
 
 ****
@@ -38,7 +37,7 @@ As mentioned this library acts more of a bridge for the following packages.
 # Setup
 
 ```bash
-$ composer require pinkcrab/perique-migrations
+$ composer require pinkcrab/perique-migration
 ```
 
 ### Creation of Migrations
@@ -147,6 +146,40 @@ $app = (new App_Factory())
     )   
     ->boot();
 ```
+
+### Running migrations from a mu-plugin
+
+Must-use plugins are never activated, so WordPress never fires the activation hook and the migrations above would never run. Call `migrate_on_version_change()` and the module runs them itself whenever the version changes.
+
+```php
+// @file mu-plugins/acme/acme.php
+
+$app = (new App_Factory())
+    ->default_setup()
+    ->module(
+        Perique_Migrations::class,
+        function( Perique_Migrations $module ) {
+            $module->set_migration_log_key( 'acme_migrations' );
+            $module->add_migration( Acme_Migration::class );
+
+            // Uses the version set in App_Config.
+            $module->migrate_on_version_change();
+
+            // Or pass your own.
+            // $module->migrate_on_version_change( ACME_VERSION );
+        }
+    )
+    ->boot();
+```
+
+* When the version differs from the one last stored, the tables are created or updated, `up()` is called on every migration and any unseeded tables are seeded. This is the same work as activation.
+* The version is then stored in the option `{migration_log_key}_version`. It is autoloaded, so a normal page load costs a comparison and no extra query.
+* To run the migrations again, change the version. A schema change with no version change is not picked up.
+* Only one request runs the migrations. Others arriving at the same moment carry on without running them.
+* If a migration throws, the version is not stored and the migrations are tried again on the next request.
+* Nothing runs while WordPress itself is being installed.
+* There is no deactivation or uninstall for a mu-plugin, so `drop_on_deactivation()`, `drop_on_uninstall()` and `down()` are never triggered this way.
+* It also works in a normal plugin, for running migrations on update as well as on activation. The Plugin Life Cycle module is only needed if you want the activation, deactivation and uninstall events.
 
 ## Migration Model
 
@@ -319,8 +352,64 @@ public function seed_on_inital_activation(): bool {
 }
 ```
 
+***
+> ### up(): void
+> @return void
+
+Lifecycle hook fired on every activation, **after** the table has been upserted and **before** any seed data is inserted. Default implementation is a no-op — override it when you need to run custom SQL (for example an `ALTER` to add a column introduced by a newer plugin version) or any other post-upsert work.
+
+> Because `up()` fires on **every** activation rather than just first install, implementations MUST be idempotent. Guard your work so running it twice has no effect.
+
+The canonical use case is shipping a new Migration class in a later plugin version whose job is to evolve a table owned by an earlier migration:
+
+```php
+class Add_Email_To_Users_Migration extends Migration {
+
+    protected function table_name(): string {
+        return 'my_users'; // same table as the original migration
+    }
+
+    public function schema( Schema $schema_config ): void {
+        // No-op schema: the original migration already defines the table.
+    }
+
+    public function up(): void {
+        global $wpdb;
+
+        // Idempotency guard: only add the column if it's not there yet.
+        $has_email = $wpdb->get_var( $wpdb->prepare(
+            'SELECT COUNT(*) FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = %s AND TABLE_NAME = %s AND COLUMN_NAME = %s',
+            DB_NAME, 'my_users', 'email'
+        ) );
+
+        if ( (int) $has_email === 0 ) {
+            $wpdb->query( 'ALTER TABLE my_users ADD COLUMN email VARCHAR(255) NULL' );
+        }
+    }
+}
+```
+
+***
+> ### down(): void
+> @return void
+
+Lifecycle hook fired just **before** the migration's table is dropped by the Deactivation or Uninstall event handlers. Only called for migrations that are actually being dropped — i.e. `drop_on_deactivation()` or `drop_on_uninstall()` returned `TRUE`. Migrations that stay in place do not have `down()` called. Default implementation is a no-op — override it to perform custom teardown (export rows elsewhere, emit an audit hook, etc.) while the table still exists.
+
+```php
+public function down(): void {
+    // Called right before the table is dropped.
+    // Use this for last-chance teardown while the table is still readable.
+}
+```
+
 ## Change Log
-* 2.0.0 - Support for Perique V2
+* 2.1.3 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
+* 2.1.2 - Add `migrate_on_version_change()` to run migrations when the version changes, for mu-plugins which are never activated. Add `up()` and `down()` lifecycle hooks on `Migration` for post-upsert work and pre-drop teardown. Uninstall cleanup now wraps drop + log removal in try/finally so a stale migration log can't outlive a failed drop.
+* 2.1.1 - Updated dev dependencies. Migration_Exception now surfaces the underlying DI failure reason (closes #32).
+* 2.1.0 - Update dependencies to support Perique V2.1
+* 2.0.0 - Support for Perique V2.*
+* 1.0.0 - Initial Release (Supports Perique V1.2-1.4)
 * 0.1.1 - Update dependencies and GH Action pipelines.
 * 0.1.0 - Docs added, sample project created.
 * 0.1.0-rc2 - Now uses [Perique Plugin Life Cycle 0.2](https://github.com/Pink-Crab/Perique_Plugin_Life_Cycle) and removes unneeded files when used as a lib via gitattributes

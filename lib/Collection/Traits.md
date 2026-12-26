@@ -25,12 +25,12 @@ description: >-
 
 This provides additional methods, for working with your collection as a sequence of values. 
 
-* [reverse\(\)](./trait-sequence.md#sequence-reverse)
-* [reversed\(\)](./trait-sequence.md#sequence-reversed)
-* [rotate\(\)](./trait-sequence.md#sequence-rotate)
-* [first\(\)](./trait-sequence.md#sequence-first)
-* [last\(\)](./trait-sequence.md#sequence-last)
-* [sum\(\)](./trait-sequence.md#sequence-sum)
+* [reverse\(\)](Trait_sequence.md#sequencereverse)
+* [reversed\(\)](Trait_sequence.md#sequencereversed)
+* [rotate\(\)](Trait_sequence.md#sequencerotate)
+* [first\(\)](Trait_sequence.md#sequencefirst)
+* [last\(\)](Trait_sequence.md#sequencelast)
+* [sum\(\)](Trait_sequence.md#sequencesum)
 
 ### Indexed
 
@@ -38,11 +38,11 @@ This provides additional methods, for working with your collection as a sequence
 
 This provides additional methods for using the collection as a key =&gt; value data store. Still uses an array under the hood, so only alphanumerical values can be used as keys.
 
-* [has\(\)](./trait-indexed.md#indexed-has)
-* [get\(\)](./trait-indexed.md#indexed-get)
-* [set\(\)](./trait-indexed.md#indexed-set)
-* [find\(\)](./trait-indexed.md#indexed-find)
-* [remove\(\)](./trait-indexed.md#indexed-remove)
+* [has\(\)](Trait_indexed.md#indexedhas)
+* [get\(\)](Trait_indexed.md#indexedget)
+* [set\(\)](Trait_indexed.md#indexedset)
+* [find\(\)](Trait_indexed.md#indexedfind)
+* [remove\(\)](Trait_indexed.md#indexedremove)
 
 ### Has_ArrayAccess
 
@@ -50,10 +50,10 @@ This provides additional methods for using the collection as a key =&gt; value d
 
 Combined with the ArrayAccess interface, this will give full array access to the collection.
 
-* [offsetSet\(\)](./trait-has_arrayaccess.md#offsetget-offset-)
-* [offsetExists\(\)](./trait-has_arrayaccess.md#offsetExists-offset-)
-* [offsetUnset\(\)](./trait-has_arrayaccess.md#offsetUnset-offset-)
-* [offsetGet\(\)](./trait-has_arrayaccess.md#offsetGet-offset-)
+* [offsetSet\(\)](Trait_has_arrayaccess.md#offsetset-offset-value-)
+* [offsetExists\(\)](Trait_has_arrayaccess.md#offsetexists-offset-)
+* [offsetUnset\(\)](Trait_has_arrayaccess.md#offsetunset-offset-)
+* [offsetGet\(\)](Trait_has_arrayaccess.md#offsetget-offset-)
 
 ### Is_Iterable
 
@@ -61,9 +61,9 @@ Combined with the ArrayAccess interface, this will give full array access to the
 
 Combined with the Iterable interface, this allow while and foreach loops to be proformed on the collection.
 
-* [rewind\(\)](./trait-is_iterable.md#rewind)
-* [current\(\)](./trait-is_iterable.md#current)
-* [key\(\)](./trait-is_iterable.md#key)
-* [next\(\)](./trait-is_iterable.md#next)
-* [valid\(\)](./trait-is_iterable.md#valid)
+* [rewind\(\)](Trait_is_iterable.md#rewind)
+* [current\(\)](Trait_is_iterable.md#current)
+* [key\(\)](Trait_is_iterable.md#key)
+* [next\(\)](Trait_is_iterable.md#next)
+* [valid\(\)](Trait_is_iterable.md#valid)
 

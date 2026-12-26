@@ -1,3 +1,4 @@
+{% raw %}
 
 ## Blade Basics
 
@@ -360,4 +361,4 @@ The above will render a nonce field with the action `my_action` and the name `_n
 @nonce("my_action", "_nonce_field", false)
 ```
 The above will render a nonce field with the action `my_action` and the name `_nonce_field`. *Not including the `_wp_http_referer` field*
-
+{% endraw %}

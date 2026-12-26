@@ -1,3 +1,4 @@
+{% raw %}
 # BladeOne \[Engine]
 
 The following methods can be used to configure the BladeOne_Engine class.
@@ -169,3 +170,4 @@ Allows you to define a custom esc function for your views. By default this is se
 $bladeone_engine->set_esc_function('esc_attr');
 ```
 ---
+{% endraw %}

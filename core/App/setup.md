@@ -13,7 +13,7 @@ If you are planning to roll your own setup over using of the boilerplate package
 
 >`$ composer require pinkcrab/perique-framework-core`
 
-Alternatively you can download files from [github](..)  
+Alternatively you can download files from [GitHub](https://github.com/Pink-Crab/Perique-Framework)  
 Once you have the base package in place, its just a case of running `$ composer install`
 
 ## App Initialisation
@@ -30,7 +30,7 @@ While you can construct the App Manually, we suggest using the Factory. If you w
  * Version: 1.3.4
  */
 
-use PinkCrab\Core\Application\App_Factory;
+use PinkCrab\Perique\Application\App_Factory;
 
 require_once __DIR__ . '/vendor/autoload.php';
 
@@ -46,7 +46,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 ## Dependencies
 
-All of you custom DI rules will need defining, this allows you to use Interfaces and Abstract Classes as dependencies. 
+All of your custom DI rules will need defining, this allows you to use Interfaces and Abstract Classes as dependencies. 
 ```php
 // @file config/dependencies.php
 
@@ -55,7 +55,7 @@ All of you custom DI rules will need defining, this allows you to use Interfaces
  * See docs at https://perique.info/core/DI/
  */
 return array(
-   'Acme\Project\SomeInterface' array(
+   'Acme\Project\SomeInterface' => array(
       'instanceOf' => Some_Class_That_Implements_Foo::class,
    ),
    Acme\Project\SomeOtherInterface::class => array(
@@ -63,7 +63,7 @@ return array(
    ),
 );
 ```
-> When adding classes you can use `Class_Name::class`, so long as the full namespaced name is imported use `My\Namespace\Class_Name;`
+> When adding classes you can use `Class_Name::class`, so long as the full namespaced name is imported `use My\Namespace\Class_Name;`
 
 
 ## Registration
@@ -85,7 +85,7 @@ return array(
 
 ## Config
 
-It is possible to define a range of values which can be accessed via the `App_Config` directory. This allows for the use of alias's for internal keys, paths for assets and namespaces for various applications. 
+It is possible to define a range of values which can be accessed via the `App_Config` class. This allows for the use of alias's for internal keys, paths for assets and namespaces for various applications. 
 
 > For a full list of values which can be set, please see the [App_Config](app_config) details.
 
