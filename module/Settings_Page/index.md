@@ -12,7 +12,7 @@ Build admin settings pages for the Perique Framework with a fluent PHP API. Defi
 [![WordPress 7.1 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_1.yaml)
 [![WordPress 7.2 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/WP_7_2.yaml)
 [![E2E Tests (Playwright)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/E2E.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Settings-Page/actions/workflows/E2E.yaml)
-[![codecov](https://codecov.io/gh/Pink-Crab/Perique-Settings-Page/graph/badge.svg?token=PLACEHOLDER_CODECOV_TOKEN)](https://codecov.io/gh/Pink-Crab/Perique-Settings-Page)
+[![codecov](https://codecov.io/gh/Pink-Crab/Perique-Settings-Page/graph/badge.svg)](https://codecov.io/gh/Pink-Crab/Perique-Settings-Page)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Settings-Page/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Settings-Page/?branch=master)
 
 ****
