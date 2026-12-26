@@ -1,7 +1,7 @@
 # List of all libs
 
 - title: Pixie WPDB
-  url: /lib/Pixie_WPDB
+  url: /lib/Pixie_WPDB/
   github: https://github.com/gin0115/pixie-wpdb
   description: An expressive, query builder for WordPress. It can also be referred as a Database Abstraction Layer. Pixie WPDB supports WPDB ONLY and it takes care of query sanitization, table prefixing and many other things with a unified API.
 
